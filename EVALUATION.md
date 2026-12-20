@@ -1,42 +1,71 @@
-# Reproducing the evaluation
+# ContraLens evaluation
 
-Run `npm run evaluate` with Node.js 24 or choose **Engine Evaluation → Run evaluation** in a case. The local CLI prints the original set's failures and all new challenge rows. The interface presents metrics, confusion matrices, categories and failed examples for every completed run. `benchmark.json` captures one key-free run with a numerical tolerance of zero. The optional live runs were **Not Run** because no OpenRouter key was configured at the time of this benchmark. A single live smoke test is separate from this comparison.
+Run `npm run evaluate` on Node.js 24 or select **Engine Evaluation → Run evaluation** with model comparison off. No active case or service credentials are required. [benchmark.json](benchmark.json) contains the captured zero-tolerance run. The CLI retains all context-aware rows under `heldout` and only historical failures under `rows`. Both summaries use every pair in their respective datasets.
 
-## Datasets and interpretation
+## Primary result · context-aware benchmark
 
-- The 156 original synthetic pairs in `lib/dataset.ts` are unchanged. Twelve families of 12 template pairs and 12 special examples are development regressions. The previous scorer checked the first claim per source. The new scorer parses both texts, extracts with cache bypass, validates anchors, builds the case, runs candidate matching and analysis, then takes the highest-priority finding spanning both sources. These examples target one comparison per pair. Missing extractions or invalid proposed citations yield insufficient information. If both claims exist without a shared comparison key, they are unrelated.
-- The 16 challenge pairs in `lib/heldout.ts` were authored separately after the context rules were written. Each has a literal subject, predicate and value target per source. They test equipment, timing, place, specificity, estimates, units, entity ambiguity, negation and modality. They are synthetic, small, and now public. They are not an independently adjudicated field sample.
-- The test suite separately exercises the parsers, viewer offsets, upload and review endpoints, provider failures, snapshot isolation and explicit event rules. The Playwright workflow uses a new case and all three fictional demos. None of these checks are averaged into benchmark scores.
+The deterministic pipeline matched **124 of 126 five-class verdicts (98.41%)**. The two errors concern certainty and a missed paraphrase. It detected all 59 conflict pairs when the two levels of conflict were grouped together.
 
-## Measured results
+| Measure | Context-aware · 126 | Historical regression · 156 |
+| --- | ---: | ---: |
+| Five-class accuracy | 124/126 (98.41%) | 94/156 (60.26%) |
+| Definite contradiction precision | 29/29 (100%) | 1/1 (100%) |
+| Definite contradiction recall | 29/30 (96.67%) | 1/63 (1.59%) |
+| Combined conflict precision | 59/59 (100%) | 64/64 (100%) |
+| Combined conflict recall | 59/59 (100%) | 64/64 (100%) |
+| Combined conflict F1 | 100% | 100% |
+| False positives among actual non-conflicts | 0/67 | 0/92 |
+| Exact extractions by source | 247/252 (98.02%) | No extraction labels |
+| Valid emitted source spans | 251/251 (100%) | 300/300 (100%) |
+| Abstention rate | 16/126 (12.70%) | 38/156 (24.36%) |
+| Mean processing time per pair | 0.1685 ms | 0.4505 ms |
+| Median / p95 per pair | 0.1418 / 0.3122 ms | 0.3061 / 0.7438 ms |
 
-| Metric | Original scorer, 156 | Current pipeline, same 156 | Current challenge, 16 |
-| --- | ---: | ---: | ---: |
-| Exact five-class accuracy | 153/156 (98.08%) | 94/156 (60.26%) | 15/16 (93.75%) |
-| Combined conflict precision | 100% | 100% | 100% |
-| Combined conflict recall | 98.44% | 100% | 87.50% |
-| Combined conflict F1 | 99.21% | 100% | 93.33% |
-| False-positive rate | 0% | 0% | 0% |
-| Abstention rate | 24.36% | 24.36% | 18.75% |
-| Valid emitted source spans | 100% | 100% | 100% |
-| Exact extraction by source | Unlabeled | Unlabeled | 31/32 (96.88%) |
-| Mean comparator ms per eligible pair | Unmeasured | 0.0050 | 0.0033 |
-| Mean processing ms per pair | 0.1372 | 0.2540 | 0.0958 |
-| Median / p95 processing ms | 0.0618 / 0.2065 | 0.1301 / 0.4350 | 0.0806 / 0.2009 |
+### Context-aware confusion matrix
 
-Precision, recall and F1 merge definite and possible contradictions into one positive class. False-positive rate divides false alerts by actual negatives. Abstentions are predictions of insufficient information. Span validity measures whether the stored offsets reproduce the excerpt exactly. It cannot verify meaning or account for missed claims. All 12 proposed invalid excerpts in the original set were rejected. The extraction metric requires exactly one claim with the target normalized entity, predicate and literal value. It does not score every context field.
+Rows give the reference label and columns give the predicted verdict. “Definite” corresponds to the app's “Contradiction” class.
 
-Times are local wall-clock observations. The new pipeline timer ends after classification and excludes network delivery to a browser, persistence, reporting and display. Rule timing repeats the comparator ten times on the first eligible pair of extracted claims and reports mean time per call. Workloads and warm-up differ between runs. The original scorer excluded case aggregation.
+| Reference ↓ / Prediction → | Definite | Possible | Consistent | Insufficient | Unrelated |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Definite | 29 | 1 | 0 | 0 | 0 |
+| Possible | 0 | 29 | 0 | 0 | 0 |
+| Consistent | 0 | 0 | 28 | 1 | 0 |
+| Insufficient | 0 | 0 | 0 | 15 | 0 |
+| Unrelated | 0 | 0 | 0 | 0 | 23 |
 
-## Why the labels differ
+### What the measures mean
 
-All 62 original-set errors are definite labels downgraded to possible. The old set assumes a common observation for unanchored counts, dates, states, negations and places. No legacy label was changed. A shared subject alone cannot establish simultaneity.
+- Five-class accuracy requires an exact verdict. Definite precision divides correct definite predictions by all definite predictions. Definite recall divides them by all gold definite pairs.
+- Combined conflict F1 is the harmonic mean of precision and recall after grouping definite and possible alerts. It measures whether a pair was flagged. It ignores errors in certainty and distinctions among the other three labels.
+- Abstention means the predicted class was insufficient information, including correct abstentions.
+- Each source must yield exactly one claim matching the labeled normalized entity, predicate and literal value to count as a correct extraction. This metric does not score every time or event field.
+- Citation validity checks whether character offsets reproduce the exact excerpt. A missed extraction adds no citation. A valid span alone cannot establish interpretation or factual truth. The pipeline rejected all 12 deliberately invalid proposed quotes in the historical set.
 
-- “Out of service” versus “running” maps to incompatible operating states. An explicit common operating period supports a definite conflict. The actual pump pair lacks that evidence and stays provisional.
-- “Ajar” is compatible with “open”. “Fully open” is more specific and incompatible with a partial opening at the same instant.
-- The cab pair has no time or event metadata. Different cities remain provisional. A common timestamp produces a conflict for distinct cities and separate observation times keep journeys apart.
-- The independent challenge miss was “The freezer remained offline during inspection.” The rules missed the predicate after “remained”, so the engine abstained. That failure remains visible.
+### Errors and limitations
 
-## Optional comparison
+- **hold-66** compares a box truck in New York and Chicago at the same instant. Both places were extracted, but the location rule remains conservative with multiword names. It returned possible instead of definite.
+- **hold-94** pairs “The quality check was successful” with “The quality check passed.” Extraction missed the standalone verb “passed”, leading to insufficient information instead of consistent.
+- The four other missed extraction targets did not change the verdicts. In **hold-56** and **hold-92** the value was shortened from “switched off” to “off”. In **hold-113** both color descriptions beginning with “in” were read as locations. Identity was still ambiguous.
+- The former freezer miss, **hold-15**, now produces two anchored status claims and a definite conflict. “Remained” previously attached the state to the subject. The parser now separates state verbs, groups equivalent operating states and retains event phrases. The same unit can change state across observations. A named event assumes a single relevant operating period, so repeated inspections with the same description still require human review.
 
-With an authorized key in the shell, `npm run evaluate -- --baseline` enables both provider modes. The UI checkbox is also opt-in. Both modes receive the same 16 raw pairs, without labels or gold targets. The LLM-only baseline emits a class and two exact source quotes. An invalid quote leads to abstention. It emits no atomic claims, so extraction and rule timing are unavailable. Hybrid runs the same two-document pipeline with validated live extraction, deterministic comparisons and optional semantic review. Failed or incomplete provider series receive no score. Each series has a 42-second budget with two pairs in flight. Timing includes model calls when used. Provider output and latency can vary. Simulated provider tests are excluded.
+## Dataset separation and scoring
+
+[lib/heldout.ts](lib/heldout.ts) retains the original 16 public pairs, including the known freezer case, and adds 110 hand-labeled synthetic pairs. Ten new pairs cover each of 11 areas spanning shared events, different timestamps, uncertain timing, changing conditions, location, quantities, estimates and ranges, paraphrases, negation, ambiguous identities and missing context. Expected verdicts and both extraction targets were written independently of engine output before scoring the new pairs. The additional pairs scored 108/110. The original 16 scored 16/16. These are public synthetic examples with no external adjudication. They cannot establish accuracy on real investigations.
+
+Development tests in `tests/` exercise separate examples, including state changes, dates, aliases, review persistence, provider failures and source checks. Dataset integrity tests check uniqueness, separation and metric arithmetic. Browser workflows and development tests contribute no benchmark examples or points.
+
+For each pair, the evaluator parses the two texts, bypasses the extraction cache, validates anchors, constructs a case and analyzes candidate matches. It scores the first prioritized finding spanning both sources. Missing claims or rejected quotes produce insufficient information. Extracted claims with no matching key are unrelated. Times are local wall-clock observations through classification, excluding storage, transport, reporting and rendering. Machine load and warm-up affect timing.
+
+## Historical regression comparison
+
+[lib/dataset.ts](lib/dataset.ts) keeps all 156 original inputs and labels unchanged. It contains twelve families of twelve and twelve additional examples. The earlier pre-context scorer recorded 153/156 (98.08%) on these labels. It used the first extracted claim and different matching assumptions. The current pipeline scores 94/156.
+
+**All 62 disagreements are definite labels predicted as possible.** The legacy labels assume the same observation. Twelve counts can change, twelve arrival-date pairs may describe separate trips, twelve state pairs and twelve negations may concern different periods, and twelve location pairs allow movement. Two additional pairs concern an undated pump state and an undated cab journey. That makes 60 template pairs plus two individual examples. Matching the entity does not establish the event.
+
+Only one of the 63 historical definite labels remains definite, an ordering conflict about the same two named events. The remaining gold possible pair, 41 consistent, 38 insufficient and 13 unrelated pairs were classified correctly. The historical 100% definite precision rests on **one** prediction. Combined F1 hides the loss of definite recall.
+
+## Optional provider comparison
+
+The recorded benchmark used local deterministic rules with no OpenRouter key or hosted database. Production has OpenRouter configured with `openrouter/free`. Hosted Supabase is unconfigured. Production browser snapshots remain bound to the browser and session. Provider failures or missing verified output trigger deterministic fallback in normal use.
+
+With an authorized key, `npm run evaluate -- --baseline` or the opt-in UI comparison uses the original 16 context pairs for the LLM-only, hybrid and corresponding deterministic subset. Providers receive raw text without labels. LLM-only must return a verdict and two exact quotes. Hybrid uses model extraction with deterministic comparison and optional semantic review. Incomplete provider runs receive no score. Each provider series has a 42-second budget and two pairs in flight. The free router can vary by provider and quota. A live smoke test checks connectivity separately and contributes no benchmark scores.

@@ -4,6 +4,7 @@ import {
   keyFor,
   anchor,
   dateRx,
+  eventPhrase,
   timeRx,
   statusGroups,
   clean,
@@ -11,7 +12,7 @@ import {
 import Papa from "papaparse";
 import { modelConfigured, ProviderError, model, modelExtract } from "./model";
 const verb =
-  /\s+(?:wasn't|isn't|didn't|wasn’t|didn’t|was|were|is|are|has|had|holds?|held|weighs?|weighed|contains?|contained|carried|carries|delivered|shipped|received|included|includes|counted|reported|saw|arrived|started|ended|occurred|happened|took place|lifted|lifts|did|costs?|left|departed|at|in|during|before|after|may|might|could|will|seems?)\b|[:=]/i;
+  /\s+(?:wasn't|isn't|didn't|wasn’t|didn’t|was|were|is|are|remains?|remained|stays?|stayed|became|continues? to be|continued to be|kept|(?=powered (?:down|up|on|off)\b)|has|had|holds?|held|weighs?|weighed|contains?|contained|carried|carries|delivered|shipped|received|included|includes|counted|reported|saw|arrived|started|ended|occurred|happened|took place|lifted|lifts|did|costs?|left|departed|at|in|during|throughout|before|after|may|might|could|will|seems?)\b|[:=]/i;
 const quantityRx =
   /(?:[$€£]\s*)?\b\d[\d,]*(?:\.\d+)?(?:\s*(?:-|–|to)\s*\d+(?:\.\d+)?)?(?:\s+(?:crates?|cartons?|parcels?|pallets?|boxes|box|units?|items?|packages?|bags?|kg|kilograms?|grams?|g|lbs?|pounds?|tonnes?|m|km|cm|kilometers?|meters?|liter[s]?|ml|l|USD|GBP|EUR|dollars?|people|vehicles?|barrels?|pieces?|bottles?|containers?|hours?))?\b/i;
 const states = new RegExp("\\b(" + statusGroups.flat().join("|") + ")\\b", "i");
@@ -35,10 +36,7 @@ export function rules(doc: Doc, aliases: Record<string, string> = {}) {
       if (!line) continue;
       const date = line.match(dateRx)?.[0] || "",
         time = line.match(timeRx)?.[0]?.trim() || "";
-      const phase =
-        line.match(
-          /\b(?:before|during|after)\s+(?:the\s+)?(?:[a-z]+\s+)?(?:maintenance|repair|inspection|loading|unloading|shift|audit|collision|delivery|shutdown|reboot|test|calibration|handover)\b/i,
-        )?.[0] || "";
+      const phase = line.match(eventPhrase)?.[0] || "";
       const evt =
         line
           .match(
@@ -162,7 +160,7 @@ export function rules(doc: Doc, aliases: Record<string, string> = {}) {
         .slice(sentence.indexOf(subject) + subject.length)
         .replace(/[.?!]$/, "");
       const observation =
-        /\b(contained|held|counted|weighed|lifted|contains|had|was|is|were|are|has|included|weighs|holds)\b/i.test(
+        /\b(contained|held|counted|weighed|lifted|contains|had|was|is|were|are|has|included|weighs|holds|remains?|remained|stays?|stayed|became|continued|continues?|kept|powered)\b/i.test(
           sentence,
         ) &&
         !/\b(date|occurred|arrived|happened|event|incident|inspection|audit|scheduled|departure|arrival|delivery|accident|collision)\b/i.test(
@@ -183,7 +181,7 @@ export function rules(doc: Doc, aliases: Record<string, string> = {}) {
         : rest.match(/\b(before|after)\s+([\w -]+)/i);
       if (order) add("Order", order[1], [order[2].trim()], "");
       const loc = rest.match(
-        /\b(?:at|in|inside|located near|location[: ])\s+((?:the )?[a-z][\w -]*?)(?=[,.]|\s+(?:on|at|around|during|and|with|before|after)\b|$)/i,
+        /\b(?:at|in|inside|located near|location[: ])\s+((?:the )?[a-z][\w -]*?)(?=[,.]|\s+(?:on|at|around|during|throughout|and|with|before|after)\b|$)/i,
       );
       if (
         loc &&
@@ -322,7 +320,20 @@ export async function extract(
       const atoms = await modelExtract(d.text, signal);
       const valid = atoms
         .filter(safeAtom)
-        .map((a) => anchor(a, d, aliases))
+        .map((a) => {
+          // A model can omit the phase or return just the noun. Preserve the
+          // literal temporal relation from the cited sentence in either case.
+          const phase = a.sourceExcerpt.match(eventPhrase)?.[0];
+          if (
+            a.predicate === "Status" &&
+            phase &&
+            (!a.eventId ||
+              phase.toLowerCase().includes(a.eventId.toLowerCase()))
+          ) {
+            return anchor({ ...a, eventId: phase }, d, aliases);
+          }
+          return anchor(a, d, aliases);
+        })
         .filter((a): a is Claim => !!a);
       if (valid.length) {
         list = [...new Map(valid.map((a) => [a.id, a])).values()];

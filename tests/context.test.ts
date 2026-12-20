@@ -17,6 +17,56 @@ afterEach(() => {
 describe("Context controls", () => {
   it.each([
     [
+      "The blower remained offline during inspection.",
+      "The blower was operating during the inspection.",
+      "Contradiction",
+    ],
+    [
+      "Valve L stayed out of service throughout the safety check.",
+      "During the safety check, Valve L was operational.",
+      "Contradiction",
+    ],
+    [
+      "Rack K was powered down during trial 18.",
+      "Rack K was running during trial 18.",
+      "Contradiction",
+    ],
+    [
+      "Motor Z remained inactive during maintenance.",
+      "Motor Z was active during maintenance.",
+      "Contradiction",
+    ],
+    [
+      "Compressor T stayed offline.",
+      "Compressor T was running.",
+      "Possible contradiction",
+    ],
+    [
+      "Line J was powered down during inspection 12.",
+      "Line J was running during inspection 13.",
+      "Unrelated claims",
+    ],
+    [
+      "Meter S remained offline during testing.",
+      "Meter R was operating during testing.",
+      "Unrelated claims",
+    ],
+    [
+      "Engine D remained offline during inspection.",
+      "Engine D was operating after inspection.",
+      "Unrelated claims",
+    ],
+    [
+      "Pump H remained offline on June 7, 2025 at 15:45.",
+      "Pump H was running on June 7, 2025 at 3:45 PM.",
+      "Contradiction",
+    ],
+    [
+      "Oven B was powered down during calibration.",
+      "Oven B remained offline during calibration.",
+      "Consistent",
+    ],
+    [
       "Motor X was offline during the test.",
       "Motor X was running during the test.",
       "Contradiction",

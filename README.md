@@ -13,7 +13,11 @@ npm ci
 npm run dev
 ```
 
-Open http://localhost:3000 and choose **Explore demo case**. No account, model key or database is needed. The workspace starts empty. A demo link opens an existing copy or creates the selected case. Cases → Load a fresh demo case creates an independent copy. They are parsed and compared on the server. The browser receives a private session cookie. Keep that cookie to retain access.
+Open [the workspace](http://localhost:3000/workspace) and choose **Try the demo investigation**. The warehouse case opens directly in Contradictions. The homepage's **Explore demo case** link also opens a demo. No account, model key or database is needed.
+
+- The first visit offers three fictional case cards. **New case** starts an independent investigation with no documents.
+- Overview, Cases and Engine Evaluation work with no active case. Selecting another tool on a fresh visit loads the fictional warehouse case in that view. Once a case is active, navigation keeps it selected.
+- A demo link reopens the existing copy when available. Choose a demo card in Cases for a fresh copy. Keep the browser's private session cookie to retain access.
 
 For a production build, run `npm run build` followed by `npm start`. See [DEMO.md](DEMO.md) for a short walkthrough.
 
@@ -67,7 +71,13 @@ The script creates an isolated fictional case, uploads two timestamped statement
 
 The browser script also accepts `CHROMIUM_PATH` and `SERVER`. Use an isolated test database when running tests with a database URI. The integration test creates synthetic sessions.
 
-The unchanged development set scored **94/156** on five classes. The engine flags all 64 conflicts, including 62 where timing was unverified and the old labels required certainty. The separate 16-pair challenge set scored **15/16** with **31/32** exact extraction targets. These small synthetic sets do not establish field performance. See [EVALUATION.md](EVALUATION.md), [AUDIT.md](AUDIT.md) and the measured `benchmark.json`.
+### Measured results
+
+Open **Engine Evaluation → Run evaluation** for the primary 126-pair context-aware benchmark. At zero tolerance the deterministic pipeline matched **124/126 five-class labels (98.41%)**. Definite contradiction precision was **100%** (29/29) and recall was **96.67%** (29/30). Combined conflict F1 was **100%** when both levels of conflict counted as alerts. The engine matched 247/252 extraction targets (98.02%), verified 251/251 emitted source spans and abstained on 16/126 pairs (12.70%).
+
+The separate **Historical regression comparison** preserves all 156 original labels. It scored 94/156 (60.26%) on five classes. All 62 discrepancies are provisional alerts where the labels assumed a shared event. See [EVALUATION.md](EVALUATION.md) for counts, errors and limitations, [benchmark.json](benchmark.json) for the measured run and [AUDIT.md](AUDIT.md) for the earlier audit.
+
+The verification suite includes 68 automated checks and a Chromium workflow using two new fictional resupply documents. The workflow checks quantity and equipment conflicts, source offsets, saved reviews after reload, PDF and JSON, invalid and duplicate uploads, all three demos and touch navigation.
 
 ## Limitations and safe use
 
@@ -75,4 +85,4 @@ The unchanged development set scored **94/156** on five classes. The engine flag
 - Key-free extraction targets simple English sentences. Use repeated subjects and one fact per sentence, such as "Shipment K17 contained 120 crates." Ambiguous or compound wording, pronouns, implied context, OCR, indirect references and unfamiliar units can lead to missed or incorrect matches. Check every excerpt. CSV should have a header. JSON supports an object or a flat array of objects. Use subject, quantity, date, time, event, location, color, status and identity fields where relevant.
 - A file may contain up to 4 MB, 60 PDF pages, 100,000 extracted characters, 2,000 records and 600 claims. Cases support up to 40 documents and 3,000 claims or comparisons. The interface loads case snapshots into memory. Use smaller cases on hosts with response-size limits. The graph bounds displayed neighborhoods.
 - Source previews preserve extracted text and offsets, not original binary files or page layout. PDF reports use a standard Latin font. JSON retains complete Unicode text.
-- Local tests cover the PostgreSQL API path and simulated provider responses. Hosted Supabase remains untested. OpenRouter's free router can select different models per request. Quota, provider availability and extraction quality vary. The app falls back to rules on provider errors or missing verified claims.
+- Local tests cover the PostgreSQL API path and simulated provider responses. The Vercel production project uses OpenRouter with `openrouter/free` and browser storage. Hosted Supabase is unconfigured and untested. The local benchmark ran without service credentials. OpenRouter's free router can select different models per request. Quota, provider availability and extraction quality vary. The app falls back to rules on provider errors or missing verified claims.

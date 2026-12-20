@@ -127,6 +127,9 @@ function stats(rows: Row[]) {
     x === "Contradiction" || x === "Possible contradiction";
   const tp = rows.filter((r) => pos(r.expected) && pos(r.prediction)).length,
     fp = rows.filter((r) => !pos(r.expected) && pos(r.prediction)).length;
+  const definiteTP = matrix[0][0];
+  const predictedDefinite = matrix.reduce((sum, row) => sum + row[0], 0);
+  const actualDefinite = matrix[0].reduce((sum, n) => sum + n, 0);
   const positives = rows.filter((r) => pos(r.expected)).length;
   const precision = tp / (tp + fp || 1),
     recall = tp / (positives || 1);
@@ -141,6 +144,10 @@ function stats(rows: Row[]) {
       ? rows.reduce((sum, r) => sum + r.correctExtractions!, 0) / (2 * n)
       : undefined,
     accuracy: correct / n,
+    definitePrecision: predictedDefinite
+      ? definiteTP / predictedDefinite
+      : null,
+    definiteRecall: actualDefinite ? definiteTP / actualDefinite : null,
     precision,
     recall,
     f1: (2 * precision * recall) / (precision + recall || 1),
@@ -172,6 +179,8 @@ export async function evaluate(baseline = false, signal?: AbortSignal) {
     test: Row[] = [];
   for (const x of dataset) rows.push(await measure(x));
   for (const x of heldout) test.push(await measure(x));
+  // Keep live comparisons at their original scope and request budget.
+  const comparisonSet = heldout.slice(0, 16);
   const enabled = modelConfigured();
   async function trial(mode: "direct" | "hybrid") {
     if (!enabled || !baseline) return null;
@@ -181,10 +190,10 @@ export async function evaluate(baseline = false, signal?: AbortSignal) {
     ]);
     const results: Row[] = [];
     try {
-      for (let i = 0; i < heldout.length; i += 2) {
+      for (let i = 0; i < comparisonSet.length; i += 2) {
         timer.throwIfAborted();
         const batch = await Promise.all(
-          heldout
+          comparisonSet
             .slice(i, i + 2)
             .map((x) =>
               mode === "direct" ? direct(x, timer) : measure(x, true, timer),
@@ -204,8 +213,15 @@ export async function evaluate(baseline = false, signal?: AbortSignal) {
     hybrid = await trial("hybrid");
   return {
     date: stamp(),
-    ...series("Development · original labels · deterministic", rows),
-    heldout: series("Held-out · deterministic", test),
+    ...series("Historical regression · original labels", rows),
+    heldout: series("Context-aware benchmark", test),
+    comparison:
+      directRun || hybrid
+        ? series(
+            "Deterministic · comparison subset",
+            test.slice(0, comparisonSet.length),
+          )
+        : null,
     baseline: directRun,
     hybrid,
     baselineStatus: !enabled

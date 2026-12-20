@@ -1,6 +1,6 @@
 {
-  "date": "2026-12-19T19:56:37.155Z",
-  "model": "Development · original labels · deterministic",
+  "date": "2026-12-20T04:24:11.067Z",
+  "model": "Historical regression · original labels",
   "rows": [
     {
       "id": "Numbers-1",
@@ -9,8 +9,8 @@
       "right": "Pallet A held 15 crates.",
       "expected": "Contradiction",
       "prediction": "Possible contradiction",
-      "ms": 8.66459900000001,
-      "ruleMs": 0.023971699999998465,
+      "ms": 16.277578000000005,
+      "ruleMs": 0.018069900000000416,
       "citations": 2,
       "verified": 2,
       "rejected": false
@@ -22,8 +22,8 @@
       "right": "Pallet A arrived on 2025-05-13.",
       "expected": "Contradiction",
       "prediction": "Possible contradiction",
-      "ms": 0.8167260000000169,
-      "ruleMs": 0.018455499999998893,
+      "ms": 1.3164800000000128,
+      "ruleMs": 0.013987800000001016,
       "citations": 2,
       "verified": 2,
       "rejected": false
@@ -35,8 +35,8 @@
       "right": "Pallet A was broken.",
       "expected": "Contradiction",
       "prediction": "Possible contradiction",
-      "ms": 0.4349680000000262,
-      "ruleMs": 0.0036825000000021645,
+      "ms": 0.807973000000004,
+      "ruleMs": 0.004464600000000018,
       "citations": 2,
       "verified": 2,
       "rejected": false
@@ -48,8 +48,8 @@
       "right": "Pallet A was in Dock 13.",
       "expected": "Contradiction",
       "prediction": "Possible contradiction",
-      "ms": 0.42505299999999124,
-      "ruleMs": 0.004650899999995772,
+      "ms": 0.6151459999999815,
+      "ruleMs": 0.005402000000003682,
       "citations": 2,
       "verified": 2,
       "rejected": false
@@ -61,8 +61,8 @@
       "right": "Pallet A was not intact.",
       "expected": "Contradiction",
       "prediction": "Possible contradiction",
-      "ms": 0.14353400000004513,
-      "ruleMs": 0.01298940000000357,
+      "ms": 0.3031909999999698,
+      "ruleMs": 0.018643699999995534,
       "citations": 2,
       "verified": 2,
       "rejected": false
@@ -74,8 +74,8 @@
       "right": "Container B held 46 crates.",
       "expected": "Contradiction",
       "prediction": "Possible contradiction",
-      "ms": 0.10984299999995528,
-      "ruleMs": 0.00363039999999728,
+      "ms": 0.2517649999999776,
+      "ruleMs": 0.006642900000002783,
       "citations": 2,
       "verified": 2,
       "rejected": false
@@ -87,8 +87,8 @@
       "right": "Container B arrived on 2025-05-14.",
       "expected": "Contradiction",
       "prediction": "Possible contradiction",
-      "ms": 0.16272200000003068,
-      "ruleMs": 0.004641899999995758,
+      "ms": 0.28088800000000447,
+      "ruleMs": 0.0054391000000009624,
       "citations": 2,
       "verified": 2,
       "rejected": false
@@ -100,8 +100,8 @@
       "right": "Container B was denied.",
       "expected": "Contradiction",
       "prediction": "Possible contradiction",
-      "ms": 0.09582299999999577,
-      "ruleMs": 0.00609110000000328,
+      "ms": 0.14567600000003722,
+      "ruleMs": 0.006062000000002854,
       "citations": 2,
       "verified": 2,
       "rejected": false
@@ -113,8 +113,8 @@
       "right": "Container B was in Gate 41.",
       "expected": "Contradiction",
       "prediction": "Possible contradiction",
-      "ms": 0.17395900000002484,
-      "ruleMs": 0.007295899999996891,
+      "ms": 0.11373900000000958,
+      "ruleMs": 0.005847699999998212,
       "citations": 2,
       "verified": 2,
       "rejected": false
@@ -126,8 +126,8 @@
       "right": "Container B was not approved.",
       "expected": "Contradiction",
       "prediction": "Possible contradiction",
-      "ms": 0.24102899999996907,
-      "ruleMs": 0.006551699999999982,
+      "ms": 0.1697730000000206,
+      "ruleMs": 0.018059899999997242,
       "citations": 2,
       "verified": 2,
       "rejected": false
@@ -139,8 +139,8 @@
       "right": "Truck C held 72 crates.",
       "expected": "Contradiction",
       "prediction": "Possible contradiction",
-      "ms": 0.14841100000001006,
-      "ruleMs": 0.008271300000001248,
+      "ms": 0.37314500000002226,
+      "ruleMs": 0.01750299999999925,
       "citations": 2,
       "verified": 2,
       "rejected": false
@@ -152,8 +152,8 @@
       "right": "Truck C arrived on 2025-05-15.",
       "expected": "Contradiction",
       "prediction": "Possible contradiction",
-      "ms": 0.22960199999999986,
-      "ruleMs": 0.007021500000001879,
+      "ms": 0.46536200000002736,
+      "ruleMs": 0.019601199999999607,
       "citations": 2,
       "verified": 2,
       "rejected": false
@@ -165,8 +165,8 @@
       "right": "Truck C was inoperative.",
       "expected": "Contradiction",
       "prediction": "Possible contradiction",
-      "ms": 0.1382859999999937,
-      "ruleMs": 0.009009400000002188,
+      "ms": 0.30607600000001867,
+      "ruleMs": 0.016043899999999667,
       "citations": 2,
       "verified": 2,
       "rejected": false
@@ -178,8 +178,8 @@
       "right": "Truck C was in Bay 64.",
       "expected": "Contradiction",
       "prediction": "Possible contradiction",
-      "ms": 0.21198600000002443,
-      "ruleMs": 0.04195750000000089,
+      "ms": 0.35568899999998393,
+      "ruleMs": 0.01738379999999893,
       "citations": 2,
       "verified": 2,
       "rejected": false
@@ -191,8 +191,8 @@
       "right": "Truck C was not working.",
       "expected": "Contradiction",
       "prediction": "Possible contradiction",
-      "ms": 0.13786500000003343,
-      "ruleMs": 0.007644399999998086,
+      "ms": 0.3337169999999787,
+      "ruleMs": 0.019908600000002254,
       "citations": 2,
       "verified": 2,
       "rejected": false
@@ -204,8 +204,8 @@
       "right": "Cart D held 213 crates.",
       "expected": "Contradiction",
       "prediction": "Possible contradiction",
-      "ms": 0.3853330000000028,
-      "ruleMs": 0.008274299999999356,
+      "ms": 0.5777699999999868,
+      "ruleMs": 0.019007299999998395,
       "citations": 2,
       "verified": 2,
       "rejected": false
@@ -217,8 +217,8 @@
       "right": "Cart D arrived on 2025-05-16.",
       "expected": "Contradiction",
       "prediction": "Possible contradiction",
-      "ms": 0.2871680000000083,
-      "ruleMs": 0.008083099999998922,
+      "ms": 0.5163880000000063,
+      "ruleMs": 0.021329800000000888,
       "citations": 2,
       "verified": 2,
       "rejected": false
@@ -230,8 +230,8 @@
       "right": "Cart D was disengaged.",
       "expected": "Contradiction",
       "prediction": "Possible contradiction",
-      "ms": 0.17311699999999064,
-      "ruleMs": 0.004590799999999717,
+      "ms": 0.31728200000003426,
+      "ruleMs": 0.01620810000000006,
       "citations": 2,
       "verified": 2,
       "rejected": false
@@ -243,8 +243,8 @@
       "right": "Cart D was in Pier 202.",
       "expected": "Contradiction",
       "prediction": "Possible contradiction",
-      "ms": 0.12816100000003416,
-      "ruleMs": 0.007383899999996402,
+      "ms": 0.4474559999999883,
+      "ruleMs": 0.01521560000000477,
       "citations": 2,
       "verified": 2,
       "rejected": false
@@ -256,8 +256,8 @@
       "right": "Cart D was not engaged.",
       "expected": "Contradiction",
       "prediction": "Possible contradiction",
-      "ms": 0.17382899999995516,
-      "ruleMs": 0.006163199999997459,
+      "ms": 0.30463399999996454,
+      "ruleMs": 0.01747100000000046,
       "citations": 2,
       "verified": 2,
       "rejected": false
@@ -269,8 +269,8 @@
       "right": "Crate E held 110 crates.",
       "expected": "Contradiction",
       "prediction": "Possible contradiction",
-      "ms": 0.18334299999997938,
-      "ruleMs": 0.006436600000000681,
+      "ms": 0.44332900000000564,
+      "ruleMs": 0.016634799999997084,
       "citations": 2,
       "verified": 2,
       "rejected": false
@@ -282,8 +282,8 @@
       "right": "Crate E arrived on 2025-05-17.",
       "expected": "Contradiction",
       "prediction": "Possible contradiction",
-      "ms": 0.1805079999999748,
-      "ruleMs": 0.010843199999999342,
+      "ms": 0.5114509999999655,
+      "ruleMs": 0.04263840000000414,
       "citations": 2,
       "verified": 2,
       "rejected": false
@@ -295,8 +295,8 @@
       "right": "Crate E was inactive.",
       "expected": "Contradiction",
       "prediction": "Possible contradiction",
-      "ms": 1.4222179999999867,
-      "ruleMs": 0.0026600000000030375,
+      "ms": 0.3504019999999741,
+      "ruleMs": 0.024936099999996485,
       "citations": 2,
       "verified": 2,
       "rejected": false
@@ -308,8 +308,8 @@
       "right": "Crate E was in Warehouse 96.",
       "expected": "Contradiction",
       "prediction": "Possible contradiction",
-      "ms": 0.10025900000005095,
-      "ruleMs": 0.0032098000000019057,
+      "ms": 0.6192920000000299,
+      "ruleMs": 0.014491599999996652,
       "citations": 2,
       "verified": 2,
       "rejected": false
@@ -321,8 +321,8 @@
       "right": "Crate E was not active.",
       "expected": "Contradiction",
       "prediction": "Possible contradiction",
-      "ms": 0.0835140000000365,
-      "ruleMs": 0.004481699999996635,
+      "ms": 0.36652600000002167,
+      "ruleMs": 0.01931769999999915,
       "citations": 2,
       "verified": 2,
       "rejected": false
@@ -334,8 +334,8 @@
       "right": "Van F held 518 crates.",
       "expected": "Contradiction",
       "prediction": "Possible contradiction",
-      "ms": 0.1029739999999606,
-      "ruleMs": 0.004707000000001927,
+      "ms": 0.1613800000000083,
+      "ruleMs": 0.005336900000003197,
       "citations": 2,
       "verified": 2,
       "rejected": false
@@ -347,8 +347,8 @@
       "right": "Van F arrived on 2025-05-18.",
       "expected": "Contradiction",
       "prediction": "Possible contradiction",
-      "ms": 0.10221200000000863,
-      "ruleMs": 0.006017000000002781,
+      "ms": 0.17468000000002348,
+      "ruleMs": 0.012655799999998862,
       "citations": 2,
       "verified": 2,
       "rejected": false
@@ -360,8 +360,8 @@
       "right": "Van F was absent.",
       "expected": "Contradiction",
       "prediction": "Possible contradiction",
-      "ms": 0.07491200000004028,
-      "ruleMs": 0.0027601000000004204,
+      "ms": 0.1088020000000256,
+      "ruleMs": 0.002543800000000829,
       "citations": 2,
       "verified": 2,
       "rejected": false
@@ -373,8 +373,8 @@
       "right": "Van F was in Terminal 501.",
       "expected": "Contradiction",
       "prediction": "Possible contradiction",
-      "ms": 0.09787499999998772,
-      "ruleMs": 0.0027781000000004497,
+      "ms": 0.07801599999999098,
+      "ruleMs": 0.0052428000000020345,
       "citations": 2,
       "verified": 2,
       "rejected": false
@@ -386,8 +386,8 @@
       "right": "Van F was not present.",
       "expected": "Contradiction",
       "prediction": "Possible contradiction",
-      "ms": 0.07020400000004656,
-      "ruleMs": 0.0030235000000004677,
+      "ms": 0.09916700000002265,
+      "ruleMs": 0.003207800000001271,
       "citations": 2,
       "verified": 2,
       "rejected": false
@@ -399,8 +399,8 @@
       "right": "Storage bin G held 151 crates.",
       "expected": "Contradiction",
       "prediction": "Possible contradiction",
-      "ms": 0.07788599999997814,
-      "ruleMs": 0.003119600000002265,
+      "ms": 0.09002400000002808,
+      "ruleMs": 0.006151199999999335,
       "citations": 2,
       "verified": 2,
       "rejected": false
@@ -412,8 +412,8 @@
       "right": "Storage bin G arrived on 2025-05-19.",
       "expected": "Contradiction",
       "prediction": "Possible contradiction",
-      "ms": 0.08539700000000039,
-      "ruleMs": 0.006648899999999003,
+      "ms": 0.11748499999998785,
+      "ruleMs": 0.005101600000000417,
       "citations": 2,
       "verified": 2,
       "rejected": false
@@ -425,8 +425,8 @@
       "right": "Storage bin G was shut.",
       "expected": "Contradiction",
       "prediction": "Possible contradiction",
-      "ms": 0.0727279999999837,
-      "ruleMs": 0.0025257999999951154,
+      "ms": 0.06761000000000195,
+      "ruleMs": 0.012393500000001723,
       "citations": 2,
       "verified": 2,
       "rejected": false
@@ -438,8 +438,8 @@
       "right": "Storage bin G was in Yard 131.",
       "expected": "Contradiction",
       "prediction": "Possible contradiction",
-      "ms": 0.06729000000001406,
-      "ruleMs": 0.00277709999999729,
+      "ms": 0.11670299999997269,
+      "ruleMs": 0.0030866000000003167,
       "citations": 2,
       "verified": 2,
       "rejected": false
@@ -451,8 +451,8 @@
       "right": "Storage bin G was not open.",
       "expected": "Contradiction",
       "prediction": "Possible contradiction",
-      "ms": 0.07898800000003803,
-      "ruleMs": 0.0028773000000001047,
+      "ms": 0.0648570000000177,
+      "ruleMs": 0.0030796000000009372,
       "citations": 2,
       "verified": 2,
       "rejected": false
@@ -464,8 +464,8 @@
       "right": "Trailer H held 99 crates.",
       "expected": "Contradiction",
       "prediction": "Possible contradiction",
-      "ms": 0.21963699999997743,
-      "ruleMs": 0.0071145999999998825,
+      "ms": 0.27450800000002573,
+      "ruleMs": 0.005008500000002414,
       "citations": 2,
       "verified": 2,
       "rejected": false
@@ -477,8 +477,8 @@
       "right": "Trailer H arrived on 2025-05-20.",
       "expected": "Contradiction",
       "prediction": "Possible contradiction",
-      "ms": 0.19488999999998668,
-      "ruleMs": 0.0062682999999992715,
+      "ms": 0.24128899999999476,
+      "ruleMs": 0.0048341999999991,
       "citations": 2,
       "verified": 2,
       "rejected": false
@@ -490,8 +490,8 @@
       "right": "Trailer H was disabled.",
       "expected": "Contradiction",
       "prediction": "Possible contradiction",
-      "ms": 0.11137600000000702,
-      "ruleMs": 0.003166699999997036,
+      "ms": 0.18055900000001657,
+      "ruleMs": 0.0027741000000048644,
       "citations": 2,
       "verified": 2,
       "rejected": false
@@ -503,8 +503,8 @@
       "right": "Trailer H was in Hall 76.",
       "expected": "Contradiction",
       "prediction": "Possible contradiction",
-      "ms": 0.12577700000002778,
-      "ruleMs": 0.007031499999999369,
+      "ms": 0.15764400000000478,
+      "ruleMs": 0.009205700000001116,
       "citations": 2,
       "verified": 2,
       "rejected": false
@@ -516,8 +516,8 @@
       "right": "Trailer H was not enabled.",
       "expected": "Contradiction",
       "prediction": "Possible contradiction",
-      "ms": 0.12604700000002822,
-      "ruleMs": 0.006299400000000332,
+      "ms": 0.5836389999999483,
+      "ruleMs": 0.01691020000000094,
       "citations": 2,
       "verified": 2,
       "rejected": false
@@ -529,8 +529,8 @@
       "right": "Freight car I held 51 crates.",
       "expected": "Contradiction",
       "prediction": "Possible contradiction",
-      "ms": 0.20743900000002213,
-      "ruleMs": 0.005032499999998663,
+      "ms": 0.4549470000000042,
+      "ruleMs": 0.023974699999996574,
       "citations": 2,
       "verified": 2,
       "rejected": false
@@ -542,8 +542,8 @@
       "right": "Freight car I arrived on 2025-05-21.",
       "expected": "Contradiction",
       "prediction": "Possible contradiction",
-      "ms": 0.17755499999998392,
-      "ruleMs": 0.006960400000002665,
+      "ms": 0.7933709999999792,
+      "ruleMs": 0.023266699999999217,
       "citations": 2,
       "verified": 2,
       "rejected": false
@@ -555,8 +555,8 @@
       "right": "Freight car I was failed.",
       "expected": "Contradiction",
       "prediction": "Possible contradiction",
-      "ms": 0.1369940000000156,
-      "ruleMs": 0.009992900000003146,
+      "ms": 0.3770809999999756,
+      "ruleMs": 0.016666800000001557,
       "citations": 2,
       "verified": 2,
       "rejected": false
@@ -568,8 +568,8 @@
       "right": "Freight car I was in Room 25.",
       "expected": "Contradiction",
       "prediction": "Possible contradiction",
-      "ms": 0.17103400000002011,
-      "ruleMs": 0.004826200000002246,
+      "ms": 0.5237599999999816,
+      "ruleMs": 0.0158504999999991,
       "citations": 2,
       "verified": 2,
       "rejected": false
@@ -581,8 +581,8 @@
       "right": "Freight car I was not successful.",
       "expected": "Contradiction",
       "prediction": "Possible contradiction",
-      "ms": 0.097295000000031,
-      "ruleMs": 0.006704000000001997,
+      "ms": 0.40396099999998114,
+      "ruleMs": 0.023996699999997873,
       "citations": 2,
       "verified": 2,
       "rejected": false
@@ -594,8 +594,8 @@
       "right": "Trolley J held 131 crates.",
       "expected": "Contradiction",
       "prediction": "Possible contradiction",
-      "ms": 0.1094229999999925,
-      "ruleMs": 0.015400900000003048,
+      "ms": 0.5418559999999957,
+      "ruleMs": 0.023054300000001148,
       "citations": 2,
       "verified": 2,
       "rejected": false
@@ -607,8 +607,8 @@
       "right": "Trolley J arrived on 2025-05-22.",
       "expected": "Contradiction",
       "prediction": "Possible contradiction",
-      "ms": 0.3087199999999939,
-      "ruleMs": 0.005710499999997865,
+      "ms": 0.6994409999999789,
+      "ruleMs": 0.02536969999999883,
       "citations": 2,
       "verified": 2,
       "rejected": false
@@ -620,8 +620,8 @@
       "right": "Trolley J was unlocked.",
       "expected": "Contradiction",
       "prediction": "Possible contradiction",
-      "ms": 0.21234599999996817,
-      "ruleMs": 0.005687499999999091,
+      "ms": 0.6000329999999963,
+      "ruleMs": 0.01691509999999994,
       "citations": 2,
       "verified": 2,
       "rejected": false
@@ -633,8 +633,8 @@
       "right": "Trolley J was in Depot 102.",
       "expected": "Contradiction",
       "prediction": "Possible contradiction",
-      "ms": 0.14202099999999973,
-      "ruleMs": 0.00603100000000154,
+      "ms": 0.4800740000000019,
+      "ruleMs": 0.01954910000000041,
       "citations": 2,
       "verified": 2,
       "rejected": false
@@ -646,8 +646,8 @@
       "right": "Trolley J was not locked.",
       "expected": "Contradiction",
       "prediction": "Possible contradiction",
-      "ms": 0.19790499999999156,
-      "ruleMs": 0.00448069999999916,
+      "ms": 0.44170700000000807,
+      "ruleMs": 0.01585560000000328,
       "citations": 2,
       "verified": 2,
       "rejected": false
@@ -659,8 +659,8 @@
       "right": "Carrier K held 83 crates.",
       "expected": "Contradiction",
       "prediction": "Possible contradiction",
-      "ms": 0.07271800000000894,
-      "ruleMs": 0.002282400000001417,
+      "ms": 0.42620399999998426,
+      "ruleMs": 0.032094799999998716,
       "citations": 2,
       "verified": 2,
       "rejected": false
@@ -672,8 +672,8 @@
       "right": "Carrier K arrived on 2025-05-23.",
       "expected": "Contradiction",
       "prediction": "Possible contradiction",
-      "ms": 0.08947299999999814,
-      "ruleMs": 0.003852799999998524,
+      "ms": 0.39718100000004597,
+      "ruleMs": 0.020029800000003206,
       "citations": 2,
       "verified": 2,
       "rejected": false
@@ -685,8 +685,8 @@
       "right": "Carrier K was stopped.",
       "expected": "Contradiction",
       "prediction": "Possible contradiction",
-      "ms": 0.06084099999998216,
-      "ruleMs": 0.0020159999999975753,
+      "ms": 0.31486900000004425,
+      "ruleMs": 0.012668800000000147,
       "citations": 2,
       "verified": 2,
       "rejected": false
@@ -698,8 +698,8 @@
       "right": "Carrier K was in Level 51.",
       "expected": "Contradiction",
       "prediction": "Possible contradiction",
-      "ms": 0.06197199999996883,
-      "ruleMs": 0.0025387999999963995,
+      "ms": 0.31178399999998874,
+      "ruleMs": 0.09154229999999756,
       "citations": 2,
       "verified": 2,
       "rejected": false
@@ -711,8 +711,8 @@
       "right": "Carrier K was not operational.",
       "expected": "Contradiction",
       "prediction": "Possible contradiction",
-      "ms": 0.055633000000000266,
-      "ruleMs": 0.00245670000000473,
+      "ms": 0.06823100000002569,
+      "ruleMs": 0.0026058999999975184,
       "citations": 2,
       "verified": 2,
       "rejected": false
@@ -724,8 +724,8 @@
       "right": "Locker L held 46 crates.",
       "expected": "Contradiction",
       "prediction": "Possible contradiction",
-      "ms": 0.0749410000000239,
-      "ruleMs": 0.002575799999999617,
+      "ms": 0.15052400000001853,
+      "ruleMs": 0.006399499999997715,
       "citations": 2,
       "verified": 2,
       "rejected": false
@@ -737,8 +737,8 @@
       "right": "Locker L arrived on 2025-05-24.",
       "expected": "Contradiction",
       "prediction": "Possible contradiction",
-      "ms": 0.0897239999999897,
-      "ruleMs": 0.005819700000000694,
+      "ms": 0.21715399999999363,
+      "ruleMs": 0.004402600000003076,
       "citations": 2,
       "verified": 2,
       "rejected": false
@@ -750,8 +750,8 @@
       "right": "Locker L was undamaged.",
       "expected": "Contradiction",
       "prediction": "Possible contradiction",
-      "ms": 0.06253299999997353,
-      "ruleMs": 0.002046100000001161,
+      "ms": 0.0910750000000462,
+      "ruleMs": 0.0050135000000011585,
       "citations": 2,
       "verified": 2,
       "rejected": false
@@ -763,8 +763,8 @@
       "right": "Locker L was in Station 11.",
       "expected": "Contradiction",
       "prediction": "Possible contradiction",
-      "ms": 0.08392500000002201,
-      "ruleMs": 0.0023324999999999817,
+      "ms": 0.10153100000002269,
+      "ruleMs": 0.0024686999999971706,
       "citations": 2,
       "verified": 2,
       "rejected": false
@@ -776,8 +776,8 @@
       "right": "Locker L was not damaged.",
       "expected": "Contradiction",
       "prediction": "Possible contradiction",
-      "ms": 0.09094499999997652,
-      "ruleMs": 0.003255899999999201,
+      "ms": 0.10636799999997493,
+      "ruleMs": 0.005895800000001827,
       "citations": 2,
       "verified": 2,
       "rejected": false
@@ -789,8 +789,8 @@
       "right": "Pump A was running.",
       "expected": "Contradiction",
       "prediction": "Possible contradiction",
-      "ms": 0.07729499999999234,
-      "ruleMs": 0.002279399999997622,
+      "ms": 0.18245099999995773,
+      "ruleMs": 0.006846199999995406,
       "citations": 2,
       "verified": 2,
       "rejected": false
@@ -802,25 +802,27 @@
       "right": "The cab was in London.",
       "expected": "Contradiction",
       "prediction": "Possible contradiction",
-      "ms": 0.09698400000002039,
-      "ruleMs": 0.006186300000001666,
+      "ms": 0.11900700000001052,
+      "ruleMs": 0.0030044000000032157,
       "citations": 2,
       "verified": 2,
       "rejected": false
     }
   ],
   "stats": {
-    "ruleMean": 0.0050177249999997925,
+    "ruleMean": 0.010846328787878797,
     "accuracy": 0.6025641025641025,
+    "definitePrecision": 1,
+    "definiteRecall": 0.015873015873015872,
     "precision": 1,
     "recall": 1,
     "f1": 1,
     "falsePositiveRate": 0,
     "abstention": 0.24358974358974358,
     "citationValidity": 1,
-    "average": 0.254036717948719,
-    "p50": 0.13008300000001327,
-    "p95": 0.4349680000000262,
+    "average": 0.4504675897435908,
+    "p50": 0.30607600000001867,
+    "p95": 0.7438470000000166,
     "matrix": [
       [
         1,
@@ -927,7 +929,7 @@
     ]
   },
   "heldout": {
-    "model": "Held-out · deterministic",
+    "model": "Context-aware benchmark",
     "rows": [
       {
         "id": "hold-1",
@@ -940,8 +942,8 @@
           "fan c|Status|operating"
         ],
         "prediction": "Contradiction",
-        "ms": 0.20092900000003056,
-        "ruleMs": 0.0038016999999967993,
+        "ms": 0.2705429999999751,
+        "ruleMs": 0.005654399999997395,
         "citations": 2,
         "verified": 2,
         "rejected": false,
@@ -958,8 +960,8 @@
           "press|Status|offline"
         ],
         "prediction": "Unrelated claims",
-        "ms": 0.096683999999982,
-        "ruleMs": 0.0003714999999999691,
+        "ms": 0.10356400000000576,
+        "ruleMs": 0.00041359999999599493,
         "citations": 2,
         "verified": 2,
         "rejected": false,
@@ -976,8 +978,8 @@
           "bin e|Quantity|26 bottles"
         ],
         "prediction": "Unrelated claims",
-        "ms": 0.07872700000001487,
-        "ruleMs": 0.00036750000000438374,
+        "ms": 0.1180360000000178,
+        "ruleMs": 0.0003936000000010154,
         "citations": 2,
         "verified": 2,
         "rejected": false,
@@ -994,8 +996,8 @@
           "batch v|Quantity|204 pieces"
         ],
         "prediction": "Consistent",
-        "ms": 0.0806299999999851,
-        "ruleMs": 0.003174800000005007,
+        "ms": 0.08565700000002607,
+        "ruleMs": 0.005729500000001053,
         "citations": 2,
         "verified": 2,
         "rejected": false,
@@ -1012,8 +1014,8 @@
           "ferry|Location|Cork"
         ],
         "prediction": "Possible contradiction",
-        "ms": 0.06772000000000844,
-        "ruleMs": 0.003026599999998325,
+        "ms": 0.14928300000002537,
+        "ruleMs": 0.0031806999999957953,
         "citations": 2,
         "verified": 2,
         "rejected": false,
@@ -1030,8 +1032,8 @@
           "coach|Location|York"
         ],
         "prediction": "Contradiction",
-        "ms": 0.195370999999966,
-        "ruleMs": 0.003733500000004142,
+        "ms": 0.2642139999999813,
+        "ruleMs": 0.004106100000001334,
         "citations": 2,
         "verified": 2,
         "rejected": false,
@@ -1048,8 +1050,8 @@
           "scooter|Location|Bay 3"
         ],
         "prediction": "Unrelated claims",
-        "ms": 0.09095500000000811,
-        "ruleMs": 0.0003574999999955253,
+        "ms": 0.10813099999995757,
+        "ruleMs": 0.00040960000000040965,
         "citations": 2,
         "verified": 2,
         "rejected": false,
@@ -1066,8 +1068,8 @@
           "hatch|Status|open"
         ],
         "prediction": "Consistent",
-        "ms": 0.06306399999999712,
-        "ruleMs": 0.0032447999999988043,
+        "ms": 0.07194799999996349,
+        "ruleMs": 0.002966399999996838,
         "citations": 2,
         "verified": 2,
         "rejected": false,
@@ -1084,8 +1086,8 @@
           "vent d|Status|fully open"
         ],
         "prediction": "Contradiction",
-        "ms": 0.06585799999999153,
-        "ruleMs": 0.006124099999999544,
+        "ms": 0.3479080000000181,
+        "ruleMs": 0.0055862999999988,
         "citations": 2,
         "verified": 2,
         "rejected": false,
@@ -1102,8 +1104,8 @@
           "reservoir r|Quantity|3000 ml"
         ],
         "prediction": "Consistent",
-        "ms": 0.09232800000000907,
-        "ruleMs": 0.005118700000002719,
+        "ms": 0.27973700000001145,
+        "ruleMs": 0.0032589000000029953,
         "citations": 2,
         "verified": 2,
         "rejected": false,
@@ -1120,8 +1122,8 @@
           "parcel|Quantity|13 meters"
         ],
         "prediction": "Insufficient information",
-        "ms": 0.08431600000000117,
-        "ruleMs": 0.007245699999998578,
+        "ms": 0.12480599999997821,
+        "ruleMs": 0.007481200000000854,
         "citations": 2,
         "verified": 2,
         "rejected": false,
@@ -1138,8 +1140,8 @@
           "they|Quantity|14 parcels"
         ],
         "prediction": "Insufficient information",
-        "ms": 0.07778600000000324,
-        "ruleMs": 0.0006580000000042218,
+        "ms": 0.306096000000025,
+        "ruleMs": 0.0013199000000042815,
         "citations": 2,
         "verified": 2,
         "rejected": false,
@@ -1156,8 +1158,8 @@
           "sensor t|Status|active"
         ],
         "prediction": "Contradiction",
-        "ms": 0.09474099999999908,
-        "ruleMs": 0.005398999999999887,
+        "ms": 0.2743380000000002,
+        "ruleMs": 0.004929399999997486,
         "citations": 2,
         "verified": 2,
         "rejected": false,
@@ -1174,8 +1176,8 @@
           "lamp n|Status|inoperative"
         ],
         "prediction": "Possible contradiction",
-        "ms": 0.07078500000000076,
-        "ruleMs": 0.003281899999996085,
+        "ms": 0.15751500000004626,
+        "ruleMs": 0.009527200000002267,
         "citations": 2,
         "verified": 2,
         "rejected": false,
@@ -1191,12 +1193,13 @@
           "freezer|Status|offline",
           "freezer|Status|running"
         ],
-        "prediction": "Insufficient information",
-        "ms": 0.09740499999998065,
-        "citations": 1,
-        "verified": 1,
+        "prediction": "Contradiction",
+        "ms": 0.31220500000000584,
+        "ruleMs": 0.007166699999999082,
+        "citations": 2,
+        "verified": 2,
         "rejected": false,
-        "correctExtractions": 1
+        "correctExtractions": 2
       },
       {
         "id": "hold-16",
@@ -1209,8 +1212,1987 @@
           "trolley|Quantity|5 bags"
         ],
         "prediction": "Possible contradiction",
-        "ms": 0.07582300000001396,
-        "ruleMs": 0.0032077999999955862,
+        "ms": 0.1805180000000064,
+        "ruleMs": 0.008198200000003908,
+        "citations": 2,
+        "verified": 2,
+        "rejected": false,
+        "correctExtractions": 2
+      },
+      {
+        "id": "hold-17",
+        "category": "Shared events",
+        "left": "Lift Q remained inactive during the fire drill.",
+        "right": "During the fire drill, Lift Q was active.",
+        "expected": "Contradiction",
+        "gold": [
+          "lift q|Status|inactive",
+          "lift q|Status|active"
+        ],
+        "prediction": "Contradiction",
+        "ms": 0.37403699999993023,
+        "ruleMs": 0.005203799999992498,
+        "citations": 2,
+        "verified": 2,
+        "rejected": false,
+        "correctExtractions": 2
+      },
+      {
+        "id": "hold-18",
+        "category": "Shared events",
+        "left": "The generator G was out of service during audit 5.",
+        "right": "Generator G stayed operational during audit 5.",
+        "expected": "Contradiction",
+        "gold": [
+          "generator g|Status|out of service",
+          "generator g|Status|operational"
+        ],
+        "prediction": "Contradiction",
+        "ms": 0.1399180000000797,
+        "ruleMs": 0.007181700000001001,
+        "citations": 2,
+        "verified": 2,
+        "rejected": false,
+        "correctExtractions": 2
+      },
+      {
+        "id": "hold-19",
+        "category": "Shared events",
+        "left": "Rotor X was powered down throughout the load test.",
+        "right": "The rotor X was offline during the load test.",
+        "expected": "Consistent",
+        "gold": [
+          "rotor x|Status|powered down",
+          "rotor x|Status|offline"
+        ],
+        "prediction": "Consistent",
+        "ms": 0.10641799999996238,
+        "ruleMs": 0.009578299999998308,
+        "citations": 2,
+        "verified": 2,
+        "rejected": false,
+        "correctExtractions": 2
+      },
+      {
+        "id": "hold-20",
+        "category": "Shared events",
+        "left": "Relay 15 stayed offline during the annual inspection.",
+        "right": "Relay 15 was operating during the annual inspection.",
+        "expected": "Contradiction",
+        "gold": [
+          "relay 15|Status|offline",
+          "relay 15|Status|operating"
+        ],
+        "prediction": "Contradiction",
+        "ms": 0.21701299999995172,
+        "ruleMs": 0.007549200000005385,
+        "citations": 2,
+        "verified": 2,
+        "rejected": false,
+        "correctExtractions": 2
+      },
+      {
+        "id": "hold-21",
+        "category": "Shared events",
+        "left": "Tanker H carried 800 liters during transfer 2.",
+        "right": "During transfer 2, Tanker H held 650 liters.",
+        "expected": "Contradiction",
+        "gold": [
+          "tanker h|Quantity|800 liters",
+          "tanker h|Quantity|650 liters"
+        ],
+        "prediction": "Contradiction",
+        "ms": 0.162853000000041,
+        "ruleMs": 0.005608399999994162,
+        "citations": 2,
+        "verified": 2,
+        "rejected": false,
+        "correctExtractions": 2
+      },
+      {
+        "id": "hold-22",
+        "category": "Shared events",
+        "left": "Bag 23 weighed 500 g during inspection.",
+        "right": "Bag 23 weighed 0.5 kg during the inspection.",
+        "expected": "Consistent",
+        "gold": [
+          "bag 23|Quantity|500 g",
+          "bag 23|Quantity|0.5 kg"
+        ],
+        "prediction": "Consistent",
+        "ms": 0.14321300000005976,
+        "ruleMs": 0.014753000000007432,
+        "citations": 2,
+        "verified": 2,
+        "rejected": false,
+        "correctExtractions": 2
+      },
+      {
+        "id": "hold-23",
+        "category": "Shared events",
+        "left": "Pod N was green during launch test 6.",
+        "right": "The pod N was white during launch test 6.",
+        "expected": "Contradiction",
+        "gold": [
+          "pod n|Color|green",
+          "pod n|Color|white"
+        ],
+        "prediction": "Contradiction",
+        "ms": 0.11136599999997543,
+        "ruleMs": 0.004497700000001714,
+        "citations": 2,
+        "verified": 2,
+        "rejected": false,
+        "correctExtractions": 2
+      },
+      {
+        "id": "hold-24",
+        "category": "Shared events",
+        "left": "Window B was shut during the security check.",
+        "right": "Window B was open during the security check.",
+        "expected": "Contradiction",
+        "gold": [
+          "window b|Status|shut",
+          "window b|Status|open"
+        ],
+        "prediction": "Contradiction",
+        "ms": 0.20627700000000004,
+        "ruleMs": 0.007375999999999295,
+        "citations": 2,
+        "verified": 2,
+        "rejected": false,
+        "correctExtractions": 2
+      },
+      {
+        "id": "hold-25",
+        "category": "Shared events",
+        "left": "Siren A was inactive during the emergency drill.",
+        "right": "Siren A was active throughout the emergency drill.",
+        "expected": "Contradiction",
+        "gold": [
+          "siren a|Status|inactive",
+          "siren a|Status|active"
+        ],
+        "prediction": "Contradiction",
+        "ms": 0.15985699999998815,
+        "ruleMs": 0.00854269999999815,
+        "citations": 2,
+        "verified": 2,
+        "rejected": false,
+        "correctExtractions": 2
+      },
+      {
+        "id": "hold-26",
+        "category": "Shared events",
+        "left": "During the pressure test, Valve F was closed.",
+        "right": "Valve F remained shut during the pressure test.",
+        "expected": "Consistent",
+        "gold": [
+          "valve f|Status|closed",
+          "valve f|Status|shut"
+        ],
+        "prediction": "Consistent",
+        "ms": 0.44772599999998874,
+        "ruleMs": 0.007578300000000126,
+        "citations": 2,
+        "verified": 2,
+        "rejected": false,
+        "correctExtractions": 2
+      },
+      {
+        "id": "hold-27",
+        "category": "Different timestamps",
+        "left": "Oven S was offline on 2025-08-20 at 08:00.",
+        "right": "Oven S was operating on 2025-08-20 at 08:10.",
+        "expected": "Unrelated claims",
+        "gold": [
+          "oven s|Status|offline",
+          "oven s|Status|operating"
+        ],
+        "prediction": "Unrelated claims",
+        "ms": 0.10752999999999702,
+        "ruleMs": 0.00043259999999918365,
+        "citations": 2,
+        "verified": 2,
+        "rejected": false,
+        "correctExtractions": 2
+      },
+      {
+        "id": "hold-28",
+        "category": "Different timestamps",
+        "left": "Skiff Z was at Pier 7 on 2025-10-01 at 19:15.",
+        "right": "Skiff Z was at Pier 8 on 2025-10-02 at 19:15.",
+        "expected": "Unrelated claims",
+        "gold": [
+          "skiff z|Location|Pier 7",
+          "skiff z|Location|Pier 8"
+        ],
+        "prediction": "Unrelated claims",
+        "ms": 0.06958299999996598,
+        "ruleMs": 0.0003756000000066706,
+        "citations": 2,
+        "verified": 2,
+        "rejected": false,
+        "correctExtractions": 2
+      },
+      {
+        "id": "hold-29",
+        "category": "Different timestamps",
+        "left": "Cooler K contained 18 bottles on Thursday.",
+        "right": "Cooler K held 8 bottles on Friday.",
+        "expected": "Unrelated claims",
+        "gold": [
+          "cooler k|Quantity|18 bottles",
+          "cooler k|Quantity|8 bottles"
+        ],
+        "prediction": "Unrelated claims",
+        "ms": 0.14181100000007518,
+        "ruleMs": 0.00038960000000543005,
+        "citations": 2,
+        "verified": 2,
+        "rejected": false,
+        "correctExtractions": 2
+      },
+      {
+        "id": "hold-30",
+        "category": "Different timestamps",
+        "left": "Station R was inactive on August 3, 2025.",
+        "right": "Station R was active on August 4, 2025.",
+        "expected": "Unrelated claims",
+        "gold": [
+          "station r|Status|inactive",
+          "station r|Status|active"
+        ],
+        "prediction": "Unrelated claims",
+        "ms": 0.07062500000006366,
+        "ruleMs": 0.0004215999999928499,
+        "citations": 2,
+        "verified": 2,
+        "rejected": false,
+        "correctExtractions": 2
+      },
+      {
+        "id": "hold-31",
+        "category": "Different timestamps",
+        "left": "Taxi 17 was in Bonn at 10:05.",
+        "right": "Taxi 17 was in Cologne at 11:00.",
+        "expected": "Unrelated claims",
+        "gold": [
+          "taxi 17|Location|Bonn",
+          "taxi 17|Location|Cologne"
+        ],
+        "prediction": "Unrelated claims",
+        "ms": 0.16736900000000787,
+        "ruleMs": 0.0005198000000063985,
+        "citations": 2,
+        "verified": 2,
+        "rejected": false,
+        "correctExtractions": 2
+      },
+      {
+        "id": "hold-32",
+        "category": "Different timestamps",
+        "left": "At 6:00 AM, Silo B held 40 tonnes.",
+        "right": "Silo B held 20 tonnes at 18:00.",
+        "expected": "Unrelated claims",
+        "gold": [
+          "silo b|Quantity|40 tonnes",
+          "silo b|Quantity|20 tonnes"
+        ],
+        "prediction": "Unrelated claims",
+        "ms": 0.15991799999994782,
+        "ruleMs": 0.00041760000000294893,
+        "citations": 2,
+        "verified": 2,
+        "rejected": false,
+        "correctExtractions": 2
+      },
+      {
+        "id": "hold-33",
+        "category": "Different timestamps",
+        "left": "Door E was blue on 2024-11-02.",
+        "right": "Door E was gray on 2025-11-02.",
+        "expected": "Unrelated claims",
+        "gold": [
+          "door e|Color|blue",
+          "door e|Color|gray"
+        ],
+        "prediction": "Unrelated claims",
+        "ms": 0.07347899999990659,
+        "ruleMs": 0.00037760000000162106,
+        "citations": 2,
+        "verified": 2,
+        "rejected": false,
+        "correctExtractions": 2
+      },
+      {
+        "id": "hold-34",
+        "category": "Different timestamps",
+        "left": "Bridge P was open on April 2, 2026 at 23:59.",
+        "right": "Bridge P was closed on April 3, 2026 at 00:01.",
+        "expected": "Unrelated claims",
+        "gold": [
+          "bridge p|Status|open",
+          "bridge p|Status|closed"
+        ],
+        "prediction": "Unrelated claims",
+        "ms": 0.059358999999972184,
+        "ruleMs": 0.00041159999999536013,
+        "citations": 2,
+        "verified": 2,
+        "rejected": false,
+        "correctExtractions": 2
+      },
+      {
+        "id": "hold-35",
+        "category": "Different timestamps",
+        "left": "Packet R weighed 800 grams on Monday.",
+        "right": "Packet R weighed 760 grams on Wednesday.",
+        "expected": "Unrelated claims",
+        "gold": [
+          "packet r|Quantity|800 grams",
+          "packet r|Quantity|760 grams"
+        ],
+        "prediction": "Unrelated claims",
+        "ms": 0.06582800000001043,
+        "ruleMs": 0.00036649999999553983,
+        "citations": 2,
+        "verified": 2,
+        "rejected": false,
+        "correctExtractions": 2
+      },
+      {
+        "id": "hold-36",
+        "category": "Different timestamps",
+        "left": "The gate V was locked at 12:00 PM.",
+        "right": "Gate V was unlocked at 12:00 AM.",
+        "expected": "Unrelated claims",
+        "gold": [
+          "gate v|Status|locked",
+          "gate v|Status|unlocked"
+        ],
+        "prediction": "Unrelated claims",
+        "ms": 0.907521000000088,
+        "ruleMs": 0.0008522999999968306,
+        "citations": 2,
+        "verified": 2,
+        "rejected": false,
+        "correctExtractions": 2
+      },
+      {
+        "id": "hold-37",
+        "category": "Temporal uncertainty",
+        "left": "Monitor D remained active on Tuesday.",
+        "right": "Monitor D was inactive on Tuesday.",
+        "expected": "Possible contradiction",
+        "gold": [
+          "monitor d|Status|active",
+          "monitor d|Status|inactive"
+        ],
+        "prediction": "Possible contradiction",
+        "ms": 0.3008879999999863,
+        "ruleMs": 0.002988400000003821,
+        "citations": 2,
+        "verified": 2,
+        "rejected": false,
+        "correctExtractions": 2
+      },
+      {
+        "id": "hold-38",
+        "category": "Temporal uncertainty",
+        "left": "Train G was at Station 5 on March 9, 2026.",
+        "right": "Train G was at Station 8 on 2026-03-09.",
+        "expected": "Possible contradiction",
+        "gold": [
+          "train g|Location|Station 5",
+          "train g|Location|Station 8"
+        ],
+        "prediction": "Possible contradiction",
+        "ms": 0.1296429999999873,
+        "ruleMs": 0.005799600000000282,
+        "citations": 2,
+        "verified": 2,
+        "rejected": false,
+        "correctExtractions": 2
+      },
+      {
+        "id": "hold-39",
+        "category": "Temporal uncertainty",
+        "left": "Box T held 95 units at 09:30.",
+        "right": "At 9:30 AM, Box T contained 85 units.",
+        "expected": "Possible contradiction",
+        "gold": [
+          "box t|Quantity|95 units",
+          "box t|Quantity|85 units"
+        ],
+        "prediction": "Possible contradiction",
+        "ms": 0.11084500000004027,
+        "ruleMs": 0.0034200999999939087,
+        "citations": 2,
+        "verified": 2,
+        "rejected": false,
+        "correctExtractions": 2
+      },
+      {
+        "id": "hold-40",
+        "category": "Temporal uncertainty",
+        "left": "Drone L was operational yesterday.",
+        "right": "Drone L was powered down yesterday.",
+        "expected": "Possible contradiction",
+        "gold": [
+          "drone l|Status|operational",
+          "drone l|Status|powered down"
+        ],
+        "prediction": "Possible contradiction",
+        "ms": 0.10297300000001997,
+        "ruleMs": 0.005290800000000218,
+        "citations": 2,
+        "verified": 2,
+        "rejected": false,
+        "correctExtractions": 2
+      },
+      {
+        "id": "hold-41",
+        "category": "Temporal uncertainty",
+        "left": "Latch K was engaged before inspection.",
+        "right": "Latch K was disengaged before inspection.",
+        "expected": "Possible contradiction",
+        "gold": [
+          "latch k|Status|engaged",
+          "latch k|Status|disengaged"
+        ],
+        "prediction": "Possible contradiction",
+        "ms": 0.08794100000000071,
+        "ruleMs": 0.003436099999998987,
+        "citations": 2,
+        "verified": 2,
+        "rejected": false,
+        "correctExtractions": 2
+      },
+      {
+        "id": "hold-42",
+        "category": "Temporal uncertainty",
+        "left": "Camera P was working after repair.",
+        "right": "Camera P was offline after repair.",
+        "expected": "Possible contradiction",
+        "gold": [
+          "camera p|Status|working",
+          "camera p|Status|offline"
+        ],
+        "prediction": "Possible contradiction",
+        "ms": 0.19176599999991595,
+        "ruleMs": 0.0037215000000060173,
+        "citations": 2,
+        "verified": 2,
+        "rejected": false,
+        "correctExtractions": 2
+      },
+      {
+        "id": "hold-43",
+        "category": "Temporal uncertainty",
+        "left": "Coach W arrived on 2026-01-10.",
+        "right": "Coach W arrived on January 12, 2026.",
+        "expected": "Possible contradiction",
+        "gold": [
+          "coach w|Date|2026-01-10",
+          "coach w|Date|January 12, 2026"
+        ],
+        "prediction": "Possible contradiction",
+        "ms": 0.14965300000005755,
+        "ruleMs": 0.004987400000004527,
+        "citations": 2,
+        "verified": 2,
+        "rejected": false,
+        "correctExtractions": 2
+      },
+      {
+        "id": "hold-44",
+        "category": "Temporal uncertainty",
+        "left": "The festival occurred today.",
+        "right": "The festival occurred on August 8, 2026.",
+        "expected": "Insufficient information",
+        "gold": [
+          "festival|Date|today",
+          "festival|Date|August 8, 2026"
+        ],
+        "prediction": "Insufficient information",
+        "ms": 0.08407499999998436,
+        "ruleMs": 0.002957400000002508,
+        "citations": 2,
+        "verified": 2,
+        "rejected": false,
+        "correctExtractions": 2
+      },
+      {
+        "id": "hold-45",
+        "category": "Temporal uncertainty",
+        "left": "Crew Z arrived at 09:15 UTC.",
+        "right": "Crew Z arrived at 09:15.",
+        "expected": "Insufficient information",
+        "gold": [
+          "crew z|Time|09:15 UTC",
+          "crew z|Time|09:15"
+        ],
+        "prediction": "Insufficient information",
+        "ms": 0.30844900000010966,
+        "ruleMs": 0.004470700000001671,
+        "citations": 2,
+        "verified": 2,
+        "rejected": false,
+        "correctExtractions": 2
+      },
+      {
+        "id": "hold-46",
+        "category": "Temporal uncertainty",
+        "left": "Barge Y departed at 15:25.",
+        "right": "Barge Y left at 3:45 PM.",
+        "expected": "Possible contradiction",
+        "gold": [
+          "barge y|Time|15:25",
+          "barge y|Time|3:45 PM"
+        ],
+        "prediction": "Possible contradiction",
+        "ms": 0.12660800000003292,
+        "ruleMs": 0.0034261000000014976,
+        "citations": 2,
+        "verified": 2,
+        "rejected": false,
+        "correctExtractions": 2
+      },
+      {
+        "id": "hold-47",
+        "category": "Changing conditions",
+        "left": "Printer N was working before repair.",
+        "right": "Printer N remained offline during repair.",
+        "expected": "Unrelated claims",
+        "gold": [
+          "printer n|Status|working",
+          "printer n|Status|offline"
+        ],
+        "prediction": "Unrelated claims",
+        "ms": 0.1689810000000307,
+        "ruleMs": 0.0004297000000065054,
+        "citations": 2,
+        "verified": 2,
+        "rejected": false,
+        "correctExtractions": 2
+      },
+      {
+        "id": "hold-48",
+        "category": "Changing conditions",
+        "left": "Loader X was disabled during maintenance.",
+        "right": "Loader X was enabled after maintenance.",
+        "expected": "Unrelated claims",
+        "gold": [
+          "loader x|Status|disabled",
+          "loader x|Status|enabled"
+        ],
+        "prediction": "Unrelated claims",
+        "ms": 0.09592299999997067,
+        "ruleMs": 0.0003695999999990818,
+        "citations": 2,
+        "verified": 2,
+        "rejected": false,
+        "correctExtractions": 2
+      },
+      {
+        "id": "hold-49",
+        "category": "Changing conditions",
+        "left": "The dishwasher stayed offline during the morning shift.",
+        "right": "The dishwasher was running during the night shift.",
+        "expected": "Unrelated claims",
+        "gold": [
+          "dishwasher|Status|offline",
+          "dishwasher|Status|running"
+        ],
+        "prediction": "Unrelated claims",
+        "ms": 0.06472599999995055,
+        "ruleMs": 0.0003676000000041313,
+        "citations": 2,
+        "verified": 2,
+        "rejected": false,
+        "correctExtractions": 2
+      },
+      {
+        "id": "hold-50",
+        "category": "Changing conditions",
+        "left": "The cooling unit was operational during test 3.",
+        "right": "The cooling unit was out of service during test 4.",
+        "expected": "Unrelated claims",
+        "gold": [
+          "cooling unit|Status|operational",
+          "cooling unit|Status|out of service"
+        ],
+        "prediction": "Unrelated claims",
+        "ms": 0.23591099999998733,
+        "ruleMs": 0.0007340999999996712,
+        "citations": 2,
+        "verified": 2,
+        "rejected": false,
+        "correctExtractions": 2
+      },
+      {
+        "id": "hold-51",
+        "category": "Changing conditions",
+        "left": "Scanner T was active during loading.",
+        "right": "Scanner T remained inactive during unloading.",
+        "expected": "Unrelated claims",
+        "gold": [
+          "scanner t|Status|active",
+          "scanner t|Status|inactive"
+        ],
+        "prediction": "Unrelated claims",
+        "ms": 0.12839099999996506,
+        "ruleMs": 0.0005467999999950734,
+        "citations": 2,
+        "verified": 2,
+        "rejected": false,
+        "correctExtractions": 2
+      },
+      {
+        "id": "hold-52",
+        "category": "Changing conditions",
+        "left": "Router M was online before reboot.",
+        "right": "Router M was offline after reboot.",
+        "expected": "Unrelated claims",
+        "gold": [
+          "router m|Status|online",
+          "router m|Status|offline"
+        ],
+        "prediction": "Unrelated claims",
+        "ms": 0.06742999999994481,
+        "ruleMs": 0.0003555000000005748,
+        "citations": 2,
+        "verified": 2,
+        "rejected": false,
+        "correctExtractions": 2
+      },
+      {
+        "id": "hold-53",
+        "category": "Changing conditions",
+        "left": "Mixer H was powered down on 2025-05-18 at 07:55.",
+        "right": "Mixer H was running on May 18, 2025 at 7:55 AM.",
+        "expected": "Contradiction",
+        "gold": [
+          "mixer h|Status|powered down",
+          "mixer h|Status|running"
+        ],
+        "prediction": "Contradiction",
+        "ms": 0.12042000000008102,
+        "ruleMs": 0.003499299999998584,
+        "citations": 2,
+        "verified": 2,
+        "rejected": false,
+        "correctExtractions": 2
+      },
+      {
+        "id": "hold-54",
+        "category": "Changing conditions",
+        "left": "Dryer 9 remained in service during inspection.",
+        "right": "Dryer 9 was operational during inspection.",
+        "expected": "Consistent",
+        "gold": [
+          "dryer 9|Status|in service",
+          "dryer 9|Status|operational"
+        ],
+        "prediction": "Consistent",
+        "ms": 0.24090799999999035,
+        "ruleMs": 0.004258400000003349,
+        "citations": 2,
+        "verified": 2,
+        "rejected": false,
+        "correctExtractions": 2
+      },
+      {
+        "id": "hold-55",
+        "category": "Changing conditions",
+        "left": "Pump R was reportedly running during maintenance.",
+        "right": "Pump R was out of service during maintenance.",
+        "expected": "Possible contradiction",
+        "gold": [
+          "pump r|Status|running",
+          "pump r|Status|out of service"
+        ],
+        "prediction": "Possible contradiction",
+        "ms": 0.08450600000003305,
+        "ruleMs": 0.004224299999998493,
+        "citations": 2,
+        "verified": 2,
+        "rejected": false,
+        "correctExtractions": 2
+      },
+      {
+        "id": "hold-56",
+        "category": "Changing conditions",
+        "left": "The gate motor stayed switched off during the inspection.",
+        "right": "The gate motor was running during inspection.",
+        "expected": "Contradiction",
+        "gold": [
+          "gate motor|Status|switched off",
+          "gate motor|Status|running"
+        ],
+        "prediction": "Contradiction",
+        "ms": 0.0728790000000572,
+        "ruleMs": 0.007916799999998147,
+        "citations": 2,
+        "verified": 2,
+        "rejected": false,
+        "correctExtractions": 1
+      },
+      {
+        "id": "hold-57",
+        "category": "Location",
+        "left": "The rescue van was in Turin on 2025-12-08 at 10:40.",
+        "right": "The rescue van was in Genoa on 2025-12-08 at 10:40.",
+        "expected": "Contradiction",
+        "gold": [
+          "rescue van|Location|Turin",
+          "rescue van|Location|Genoa"
+        ],
+        "prediction": "Contradiction",
+        "ms": 0.15068400000006932,
+        "ruleMs": 0.007357899999999517,
+        "citations": 2,
+        "verified": 2,
+        "rejected": false,
+        "correctExtractions": 2
+      },
+      {
+        "id": "hold-58",
+        "category": "Location",
+        "left": "Crate G was at Gate 18 during loading.",
+        "right": "During loading, Crate G was at Gate 20.",
+        "expected": "Contradiction",
+        "gold": [
+          "crate g|Location|Gate 18",
+          "crate g|Location|Gate 20"
+        ],
+        "prediction": "Contradiction",
+        "ms": 0.14593700000000354,
+        "ruleMs": 0.011642299999994065,
+        "citations": 2,
+        "verified": 2,
+        "rejected": false,
+        "correctExtractions": 2
+      },
+      {
+        "id": "hold-59",
+        "category": "Location",
+        "left": "Tug 45 was at Dock 12.",
+        "right": "The tug 45 was at the Dock 12.",
+        "expected": "Consistent",
+        "gold": [
+          "tug 45|Location|Dock 12",
+          "tug 45|Location|the Dock 12"
+        ],
+        "prediction": "Consistent",
+        "ms": 0.1090719999999692,
+        "ruleMs": 0.0024837000000047737,
+        "citations": 2,
+        "verified": 2,
+        "rejected": false,
+        "correctExtractions": 2
+      },
+      {
+        "id": "hold-60",
+        "category": "Location",
+        "left": "The patient file was in Room 12 during the audit.",
+        "right": "The patient file was in Room 14 during the audit.",
+        "expected": "Contradiction",
+        "gold": [
+          "patient file|Location|Room 12",
+          "patient file|Location|Room 14"
+        ],
+        "prediction": "Contradiction",
+        "ms": 0.08283300000005056,
+        "ruleMs": 0.007942800000000716,
+        "citations": 2,
+        "verified": 2,
+        "rejected": false,
+        "correctExtractions": 2
+      },
+      {
+        "id": "hold-61",
+        "category": "Location",
+        "left": "Bus Q was in Denver.",
+        "right": "Bus Q was in Denver Central.",
+        "expected": "Insufficient information",
+        "gold": [
+          "bus q|Location|Denver",
+          "bus q|Location|Denver Central"
+        ],
+        "prediction": "Insufficient information",
+        "ms": 0.11152600000002622,
+        "ruleMs": 0.004508700000008048,
+        "citations": 2,
+        "verified": 2,
+        "rejected": false,
+        "correctExtractions": 2
+      },
+      {
+        "id": "hold-62",
+        "category": "Location",
+        "left": "Lorry U was in Bremen.",
+        "right": "The lorry U was in Kiel.",
+        "expected": "Possible contradiction",
+        "gold": [
+          "lorry u|Location|Bremen",
+          "lorry u|Location|Kiel"
+        ],
+        "prediction": "Possible contradiction",
+        "ms": 0.27395799999999326,
+        "ruleMs": 0.005466099999989637,
+        "citations": 2,
+        "verified": 2,
+        "rejected": false,
+        "correctExtractions": 2
+      },
+      {
+        "id": "hold-63",
+        "category": "Location",
+        "left": "The drill press was at Bay 2 on 2026-06-03 at 13:30.",
+        "right": "The drill press was at Bay 9 on June 3, 2026 at 1:30 PM.",
+        "expected": "Contradiction",
+        "gold": [
+          "drill press|Location|Bay 2",
+          "drill press|Location|Bay 9"
+        ],
+        "prediction": "Contradiction",
+        "ms": 0.3058660000000373,
+        "ruleMs": 0.003861800000004223,
+        "citations": 2,
+        "verified": 2,
+        "rejected": false,
+        "correctExtractions": 2
+      },
+      {
+        "id": "hold-64",
+        "category": "Location",
+        "left": "Ambulance L was in Verona on Monday.",
+        "right": "The ambulance L was in Verona on Monday.",
+        "expected": "Consistent",
+        "gold": [
+          "ambulance l|Location|Verona",
+          "ambulance l|Location|Verona"
+        ],
+        "prediction": "Consistent",
+        "ms": 0.08355399999993551,
+        "ruleMs": 0.005243799999993826,
+        "citations": 2,
+        "verified": 2,
+        "rejected": false,
+        "correctExtractions": 2
+      },
+      {
+        "id": "hold-65",
+        "category": "Location",
+        "left": "Parcel J was at North Depot during delivery.",
+        "right": "Parcel J was at Riverside Yard during delivery.",
+        "expected": "Possible contradiction",
+        "gold": [
+          "parcel j|Location|North Depot",
+          "parcel j|Location|Riverside Yard"
+        ],
+        "prediction": "Possible contradiction",
+        "ms": 0.09160699999995359,
+        "ruleMs": 0.004626799999994091,
+        "citations": 2,
+        "verified": 2,
+        "rejected": false,
+        "correctExtractions": 2
+      },
+      {
+        "id": "hold-66",
+        "category": "Location",
+        "left": "The box truck was in New York on July 6, 2026 at 21:00.",
+        "right": "The box truck was in Chicago on July 6, 2026 at 21:00.",
+        "expected": "Contradiction",
+        "gold": [
+          "box truck|Location|New York",
+          "box truck|Location|Chicago"
+        ],
+        "prediction": "Possible contradiction",
+        "ms": 0.08380499999998392,
+        "ruleMs": 0.0038588000000004284,
+        "citations": 2,
+        "verified": 2,
+        "rejected": false,
+        "correctExtractions": 2
+      },
+      {
+        "id": "hold-67",
+        "category": "Quantities",
+        "left": "Tank R held 50 liters on October 3, 2026 at 17:15.",
+        "right": "Tank R contained 53000 ml on 2026-10-03 at 17:15.",
+        "expected": "Contradiction",
+        "gold": [
+          "tank r|Quantity|50 liters",
+          "tank r|Quantity|53000 ml"
+        ],
+        "prediction": "Contradiction",
+        "ms": 0.18997300000000905,
+        "ruleMs": 0.004202199999997447,
+        "citations": 2,
+        "verified": 2,
+        "rejected": false,
+        "correctExtractions": 2
+      },
+      {
+        "id": "hold-68",
+        "category": "Quantities",
+        "left": "Coil S weighed 7.25 kg.",
+        "right": "Coil S weighed 7250 g.",
+        "expected": "Consistent",
+        "gold": [
+          "coil s|Quantity|7.25 kg",
+          "coil s|Quantity|7250 g"
+        ],
+        "prediction": "Consistent",
+        "ms": 0.10565699999995104,
+        "ruleMs": 0.004020900000000438,
+        "citations": 2,
+        "verified": 2,
+        "rejected": false,
+        "correctExtractions": 2
+      },
+      {
+        "id": "hold-69",
+        "category": "Quantities",
+        "left": "Wagon T held 7 boxes during loading.",
+        "right": "Wagon T held 7 pallets during loading.",
+        "expected": "Insufficient information",
+        "gold": [
+          "wagon t|Quantity|7 boxes",
+          "wagon t|Quantity|7 pallets"
+        ],
+        "prediction": "Insufficient information",
+        "ms": 0.25173399999994217,
+        "ruleMs": 0.004524700000001758,
+        "citations": 2,
+        "verified": 2,
+        "rejected": false,
+        "correctExtractions": 2
+      },
+      {
+        "id": "hold-70",
+        "category": "Quantities",
+        "left": "Container P held 0 packages during inspection.",
+        "right": "Container P held 3 packages during inspection.",
+        "expected": "Contradiction",
+        "gold": [
+          "container p|Quantity|0 packages",
+          "container p|Quantity|3 packages"
+        ],
+        "prediction": "Contradiction",
+        "ms": 0.11222700000007535,
+        "ruleMs": 0.004962399999999434,
+        "citations": 2,
+        "verified": 2,
+        "rejected": false,
+        "correctExtractions": 2
+      },
+      {
+        "id": "hold-71",
+        "category": "Quantities",
+        "left": "Invoice K was $1,300 during audit 3.",
+        "right": "Invoice K was $1,200 during audit 3.",
+        "expected": "Contradiction",
+        "gold": [
+          "invoice k|Quantity|$1,300",
+          "invoice k|Quantity|$1,200"
+        ],
+        "prediction": "Contradiction",
+        "ms": 0.08435499999995955,
+        "ruleMs": 0.007315900000003239,
+        "citations": 2,
+        "verified": 2,
+        "rejected": false,
+        "correctExtractions": 2
+      },
+      {
+        "id": "hold-72",
+        "category": "Quantities",
+        "left": "The rental fee was £210.",
+        "right": "The rental fee was $210.",
+        "expected": "Insufficient information",
+        "gold": [
+          "rental fee|Quantity|£210",
+          "rental fee|Quantity|$210"
+        ],
+        "prediction": "Insufficient information",
+        "ms": 0.08694000000002688,
+        "ruleMs": 0.015313800000001265,
+        "citations": 2,
+        "verified": 2,
+        "rejected": false,
+        "correctExtractions": 2
+      },
+      {
+        "id": "hold-73",
+        "category": "Quantities",
+        "left": "The cable was 250 cm.",
+        "right": "The cable was 2.5 meters.",
+        "expected": "Consistent",
+        "gold": [
+          "cable|Quantity|250 cm",
+          "cable|Quantity|2.5 meters"
+        ],
+        "prediction": "Consistent",
+        "ms": 0.1256069999999454,
+        "ruleMs": 0.005896800000004987,
+        "citations": 2,
+        "verified": 2,
+        "rejected": false,
+        "correctExtractions": 2
+      },
+      {
+        "id": "hold-74",
+        "category": "Quantities",
+        "left": "Hoist 8 lifted 1.2 tonnes during the proof test.",
+        "right": "Hoist 8 lifted 1050 kilograms during the proof test.",
+        "expected": "Contradiction",
+        "gold": [
+          "hoist 8|Quantity|1.2 tonnes",
+          "hoist 8|Quantity|1050 kilograms"
+        ],
+        "prediction": "Contradiction",
+        "ms": 0.23828500000001895,
+        "ruleMs": 0.005964900000003581,
+        "citations": 2,
+        "verified": 2,
+        "rejected": false,
+        "correctExtractions": 2
+      },
+      {
+        "id": "hold-75",
+        "category": "Quantities",
+        "left": "Tray M held 9 items.",
+        "right": "The tray M contained 9 items.",
+        "expected": "Consistent",
+        "gold": [
+          "tray m|Quantity|9 items",
+          "tray m|Quantity|9 items"
+        ],
+        "prediction": "Consistent",
+        "ms": 0.13181699999995544,
+        "ruleMs": 0.008738000000005287,
+        "citations": 2,
+        "verified": 2,
+        "rejected": false,
+        "correctExtractions": 2
+      },
+      {
+        "id": "hold-76",
+        "category": "Quantities",
+        "left": "During the stock count, Shipment 91 held 66 cartons.",
+        "right": "Shipment 91 contained 68 cartons during the stock count.",
+        "expected": "Contradiction",
+        "gold": [
+          "shipment 91|Quantity|66 cartons",
+          "shipment 91|Quantity|68 cartons"
+        ],
+        "prediction": "Contradiction",
+        "ms": 0.1429719999999861,
+        "ruleMs": 0.007086599999990994,
+        "citations": 2,
+        "verified": 2,
+        "rejected": false,
+        "correctExtractions": 2
+      },
+      {
+        "id": "hold-77",
+        "category": "Estimates and ranges",
+        "left": "Case A held roughly 80 bottles.",
+        "right": "Case A held 83 bottles.",
+        "expected": "Consistent",
+        "gold": [
+          "case a|Quantity|80 bottles",
+          "case a|Quantity|83 bottles"
+        ],
+        "prediction": "Consistent",
+        "ms": 0.10146099999997205,
+        "ruleMs": 0.005582300000003215,
+        "citations": 2,
+        "verified": 2,
+        "rejected": false,
+        "correctExtractions": 2
+      },
+      {
+        "id": "hold-78",
+        "category": "Estimates and ranges",
+        "left": "Basket N contained 8-12 bags.",
+        "right": "Basket N contained 12 bags.",
+        "expected": "Consistent",
+        "gold": [
+          "basket n|Quantity|8-12 bags",
+          "basket n|Quantity|12 bags"
+        ],
+        "prediction": "Consistent",
+        "ms": 0.15456000000006043,
+        "ruleMs": 0.0033490000000028887,
+        "citations": 2,
+        "verified": 2,
+        "rejected": false,
+        "correctExtractions": 2
+      },
+      {
+        "id": "hold-79",
+        "category": "Estimates and ranges",
+        "left": "Rack V held 30 to 35 units during inspection.",
+        "right": "Rack V held 38 units during inspection.",
+        "expected": "Contradiction",
+        "gold": [
+          "rack v|Quantity|30 to 35 units",
+          "rack v|Quantity|38 units"
+        ],
+        "prediction": "Contradiction",
+        "ms": 0.20211000000006152,
+        "ruleMs": 0.00749910000000682,
+        "citations": 2,
+        "verified": 2,
+        "rejected": false,
+        "correctExtractions": 2
+      },
+      {
+        "id": "hold-80",
+        "category": "Estimates and ranges",
+        "left": "Parcel Z weighed about 2 kg during delivery.",
+        "right": "Parcel Z weighed 3000 g during delivery.",
+        "expected": "Possible contradiction",
+        "gold": [
+          "parcel z|Quantity|2 kg",
+          "parcel z|Quantity|3000 g"
+        ],
+        "prediction": "Possible contradiction",
+        "ms": 0.10893299999997907,
+        "ruleMs": 0.00570749999999407,
+        "citations": 2,
+        "verified": 2,
+        "rejected": false,
+        "correctExtractions": 2
+      },
+      {
+        "id": "hold-81",
+        "category": "Estimates and ranges",
+        "left": "Drum A held 16–21 liters.",
+        "right": "Drum A contained 19-25 liters.",
+        "expected": "Consistent",
+        "gold": [
+          "drum a|Quantity|16–21 liters",
+          "drum a|Quantity|19-25 liters"
+        ],
+        "prediction": "Consistent",
+        "ms": 0.27538000000004104,
+        "ruleMs": 0.0034441000000015264,
+        "citations": 2,
+        "verified": 2,
+        "rejected": false,
+        "correctExtractions": 2
+      },
+      {
+        "id": "hold-82",
+        "category": "Estimates and ranges",
+        "left": "Crane M lifted 1-2 tonnes.",
+        "right": "Crane M lifted 3 tonnes.",
+        "expected": "Possible contradiction",
+        "gold": [
+          "crane m|Quantity|1-2 tonnes",
+          "crane m|Quantity|3 tonnes"
+        ],
+        "prediction": "Possible contradiction",
+        "ms": 0.1248560000000225,
+        "ruleMs": 0.0037896999999929904,
+        "citations": 2,
+        "verified": 2,
+        "rejected": false,
+        "correctExtractions": 2
+      },
+      {
+        "id": "hold-83",
+        "category": "Estimates and ranges",
+        "left": "Batch C held approximately 40 units during inspection.",
+        "right": "Batch C held 42 units during inspection.",
+        "expected": "Consistent",
+        "gold": [
+          "batch c|Quantity|40 units",
+          "batch c|Quantity|42 units"
+        ],
+        "prediction": "Consistent",
+        "ms": 0.08568800000000465,
+        "ruleMs": 0.004957400000000689,
+        "citations": 2,
+        "verified": 2,
+        "rejected": false,
+        "correctExtractions": 2
+      },
+      {
+        "id": "hold-84",
+        "category": "Estimates and ranges",
+        "left": "Warehouse F contained nearly 500 items.",
+        "right": "Warehouse F held 610 items.",
+        "expected": "Possible contradiction",
+        "gold": [
+          "warehouse f|Quantity|500 items",
+          "warehouse f|Quantity|610 items"
+        ],
+        "prediction": "Possible contradiction",
+        "ms": 0.10110999999994874,
+        "ruleMs": 0.0032448000000044885,
+        "citations": 2,
+        "verified": 2,
+        "rejected": false,
+        "correctExtractions": 2
+      },
+      {
+        "id": "hold-85",
+        "category": "Estimates and ranges",
+        "left": "Bag Y weighed 2.2 to 2.5 kg during the check.",
+        "right": "Bag Y weighed 1800 g during the check.",
+        "expected": "Contradiction",
+        "gold": [
+          "bag y|Quantity|2.2 to 2.5 kg",
+          "bag y|Quantity|1800 g"
+        ],
+        "prediction": "Contradiction",
+        "ms": 0.11195700000007491,
+        "ruleMs": 0.005735500000002958,
+        "citations": 2,
+        "verified": 2,
+        "rejected": false,
+        "correctExtractions": 2
+      },
+      {
+        "id": "hold-86",
+        "category": "Estimates and ranges",
+        "left": "The stockroom held about 100 cartons.",
+        "right": "The stockroom contained 98 to 102 cartons.",
+        "expected": "Consistent",
+        "gold": [
+          "stockroom|Quantity|100 cartons",
+          "stockroom|Quantity|98 to 102 cartons"
+        ],
+        "prediction": "Consistent",
+        "ms": 0.08570800000006784,
+        "ruleMs": 0.0056603999999992995,
+        "citations": 2,
+        "verified": 2,
+        "rejected": false,
+        "correctExtractions": 2
+      },
+      {
+        "id": "hold-87",
+        "category": "Paraphrases",
+        "left": "Oven F was out of order.",
+        "right": "Oven F was nonfunctional.",
+        "expected": "Consistent",
+        "gold": [
+          "oven f|Status|out of order",
+          "oven f|Status|nonfunctional"
+        ],
+        "prediction": "Consistent",
+        "ms": 0.10986300000001847,
+        "ruleMs": 0.009675400000003265,
+        "citations": 2,
+        "verified": 2,
+        "rejected": false,
+        "correctExtractions": 2
+      },
+      {
+        "id": "hold-88",
+        "category": "Paraphrases",
+        "left": "The control box was powered up during startup.",
+        "right": "The control box was on during startup.",
+        "expected": "Consistent",
+        "gold": [
+          "control box|Status|powered up",
+          "control box|Status|on"
+        ],
+        "prediction": "Consistent",
+        "ms": 0.1413799999999128,
+        "ruleMs": 0.0069654000000014095,
+        "citations": 2,
+        "verified": 2,
+        "rejected": false,
+        "correctExtractions": 2
+      },
+      {
+        "id": "hold-89",
+        "category": "Paraphrases",
+        "left": "The alarms were operational.",
+        "right": "The alarms were working.",
+        "expected": "Consistent",
+        "gold": [
+          "alarms|Status|operational",
+          "alarms|Status|working"
+        ],
+        "prediction": "Consistent",
+        "ms": 0.07803599999999733,
+        "ruleMs": 0.0025216999999997823,
+        "citations": 2,
+        "verified": 2,
+        "rejected": false,
+        "correctExtractions": 2
+      },
+      {
+        "id": "hold-90",
+        "category": "Paraphrases",
+        "left": "The supply valve was partly open.",
+        "right": "The supply valve was ajar.",
+        "expected": "Consistent",
+        "gold": [
+          "supply valve|Status|partly open",
+          "supply valve|Status|ajar"
+        ],
+        "prediction": "Consistent",
+        "ms": 0.061670999999932974,
+        "ruleMs": 0.0053069000000050435,
+        "citations": 2,
+        "verified": 2,
+        "rejected": false,
+        "correctExtractions": 2
+      },
+      {
+        "id": "hold-91",
+        "category": "Paraphrases",
+        "left": "Motor G was in operation during the test.",
+        "right": "Motor G was running during the test.",
+        "expected": "Consistent",
+        "gold": [
+          "motor g|Status|in operation",
+          "motor g|Status|running"
+        ],
+        "prediction": "Consistent",
+        "ms": 0.19555100000002312,
+        "ruleMs": 0.010273300000005748,
+        "citations": 2,
+        "verified": 2,
+        "rejected": false,
+        "correctExtractions": 2
+      },
+      {
+        "id": "hold-92",
+        "category": "Paraphrases",
+        "left": "Laptop N was powered down.",
+        "right": "Laptop N was switched off.",
+        "expected": "Consistent",
+        "gold": [
+          "laptop n|Status|powered down",
+          "laptop n|Status|switched off"
+        ],
+        "prediction": "Consistent",
+        "ms": 0.2161909999999807,
+        "ruleMs": 0.00513060000000678,
+        "citations": 2,
+        "verified": 2,
+        "rejected": false,
+        "correctExtractions": 1
+      },
+      {
+        "id": "hold-93",
+        "category": "Paraphrases",
+        "left": "The coat was grey.",
+        "right": "The coat was gray.",
+        "expected": "Consistent",
+        "gold": [
+          "coat|Color|grey",
+          "coat|Color|gray"
+        ],
+        "prediction": "Consistent",
+        "ms": 0.14586700000006658,
+        "ruleMs": 0.003081500000007509,
+        "citations": 2,
+        "verified": 2,
+        "rejected": false,
+        "correctExtractions": 2
+      },
+      {
+        "id": "hold-94",
+        "category": "Paraphrases",
+        "left": "The quality check was successful.",
+        "right": "The quality check passed.",
+        "expected": "Consistent",
+        "gold": [
+          "quality check|Status|successful",
+          "quality check|Status|passed"
+        ],
+        "prediction": "Insufficient information",
+        "ms": 0.12872100000004139,
+        "citations": 1,
+        "verified": 1,
+        "rejected": false,
+        "correctExtractions": 1
+      },
+      {
+        "id": "hold-95",
+        "category": "Paraphrases",
+        "left": "The door latch was unbroken.",
+        "right": "The door latch was intact.",
+        "expected": "Consistent",
+        "gold": [
+          "door latch|Status|unbroken",
+          "door latch|Status|intact"
+        ],
+        "prediction": "Consistent",
+        "ms": 0.06537700000001223,
+        "ruleMs": 0.005127700000002733,
+        "citations": 2,
+        "verified": 2,
+        "rejected": false,
+        "correctExtractions": 2
+      },
+      {
+        "id": "hold-96",
+        "category": "Paraphrases",
+        "left": "Server T was offline during the outage.",
+        "right": "Server T was out of service during the outage.",
+        "expected": "Consistent",
+        "gold": [
+          "server t|Status|offline",
+          "server t|Status|out of service"
+        ],
+        "prediction": "Consistent",
+        "ms": 0.21294699999998556,
+        "ruleMs": 0.007987900000000537,
+        "citations": 2,
+        "verified": 2,
+        "rejected": false,
+        "correctExtractions": 2
+      },
+      {
+        "id": "hold-97",
+        "category": "Negation",
+        "left": "Locker F was locked during inspection.",
+        "right": "Locker F was not locked during inspection.",
+        "expected": "Contradiction",
+        "gold": [
+          "locker f|Status|locked",
+          "locker f|Status|locked"
+        ],
+        "prediction": "Contradiction",
+        "ms": 0.7878819999999678,
+        "ruleMs": 0.004755099999999857,
+        "citations": 2,
+        "verified": 2,
+        "rejected": false,
+        "correctExtractions": 2
+      },
+      {
+        "id": "hold-98",
+        "category": "Negation",
+        "left": "The hall light was not active.",
+        "right": "The hall light was inactive.",
+        "expected": "Consistent",
+        "gold": [
+          "hall light|Status|active",
+          "hall light|Status|inactive"
+        ],
+        "prediction": "Consistent",
+        "ms": 0.1133989999999585,
+        "ruleMs": 0.005591299999991861,
+        "citations": 2,
+        "verified": 2,
+        "rejected": false,
+        "correctExtractions": 2
+      },
+      {
+        "id": "hold-99",
+        "category": "Negation",
+        "left": "Coat L was red during the survey.",
+        "right": "Coat L was not red during the survey.",
+        "expected": "Contradiction",
+        "gold": [
+          "coat l|Color|red",
+          "coat l|Color|red"
+        ],
+        "prediction": "Contradiction",
+        "ms": 0.24183999999991102,
+        "ruleMs": 0.0053239000000075976,
+        "citations": 2,
+        "verified": 2,
+        "rejected": false,
+        "correctExtractions": 2
+      },
+      {
+        "id": "hold-100",
+        "category": "Negation",
+        "left": "Badge H was not green.",
+        "right": "Badge H was blue.",
+        "expected": "Insufficient information",
+        "gold": [
+          "badge h|Color|green",
+          "badge h|Color|blue"
+        ],
+        "prediction": "Insufficient information",
+        "ms": 0.4081579999999576,
+        "ruleMs": 0.006228300000009313,
+        "citations": 2,
+        "verified": 2,
+        "rejected": false,
+        "correctExtractions": 2
+      },
+      {
+        "id": "hold-101",
+        "category": "Negation",
+        "left": "Pump U was operating.",
+        "right": "Pump U was not operating.",
+        "expected": "Possible contradiction",
+        "gold": [
+          "pump u|Status|operating",
+          "pump u|Status|operating"
+        ],
+        "prediction": "Possible contradiction",
+        "ms": 0.2720050000000356,
+        "ruleMs": 0.0031767999999942733,
+        "citations": 2,
+        "verified": 2,
+        "rejected": false,
+        "correctExtractions": 2
+      },
+      {
+        "id": "hold-102",
+        "category": "Negation",
+        "left": "Seal M was intact during the visit.",
+        "right": "Seal M was not intact during the visit.",
+        "expected": "Contradiction",
+        "gold": [
+          "seal m|Status|intact",
+          "seal m|Status|intact"
+        ],
+        "prediction": "Contradiction",
+        "ms": 0.0865280000000439,
+        "ruleMs": 0.005386999999996078,
+        "citations": 2,
+        "verified": 2,
+        "rejected": false,
+        "correctExtractions": 2
+      },
+      {
+        "id": "hold-103",
+        "category": "Negation",
+        "left": "Van 11 was in Lille during the inspection.",
+        "right": "Van 11 was not in Lille during the inspection.",
+        "expected": "Contradiction",
+        "gold": [
+          "van 11|Location|Lille",
+          "van 11|Location|Lille"
+        ],
+        "prediction": "Contradiction",
+        "ms": 0.07581300000003921,
+        "ruleMs": 0.007818600000007336,
+        "citations": 2,
+        "verified": 2,
+        "rejected": false,
+        "correctExtractions": 2
+      },
+      {
+        "id": "hold-104",
+        "category": "Negation",
+        "left": "The fence gate wasn't open.",
+        "right": "The fence gate was closed.",
+        "expected": "Consistent",
+        "gold": [
+          "fence gate|Status|open",
+          "fence gate|Status|closed"
+        ],
+        "prediction": "Consistent",
+        "ms": 0.11001300000009451,
+        "ruleMs": 0.005052499999999327,
+        "citations": 2,
+        "verified": 2,
+        "rejected": false,
+        "correctExtractions": 2
+      },
+      {
+        "id": "hold-105",
+        "category": "Negation",
+        "left": "The rail signal was not offline.",
+        "right": "The rail signal was active.",
+        "expected": "Insufficient information",
+        "gold": [
+          "rail signal|Status|offline",
+          "rail signal|Status|active"
+        ],
+        "prediction": "Insufficient information",
+        "ms": 0.15259800000001178,
+        "ruleMs": 0.005482199999994464,
+        "citations": 2,
+        "verified": 2,
+        "rejected": false,
+        "correctExtractions": 2
+      },
+      {
+        "id": "hold-106",
+        "category": "Negation",
+        "left": "Jack 4 was not engaged after repair.",
+        "right": "Jack 4 was engaged after repair.",
+        "expected": "Possible contradiction",
+        "gold": [
+          "jack 4|Status|engaged",
+          "jack 4|Status|engaged"
+        ],
+        "prediction": "Possible contradiction",
+        "ms": 0.17493000000001757,
+        "ruleMs": 0.005714499999999134,
+        "citations": 2,
+        "verified": 2,
+        "rejected": false,
+        "correctExtractions": 2
+      },
+      {
+        "id": "hold-107",
+        "category": "Identity",
+        "left": "It was working during inspection.",
+        "right": "It was offline during inspection.",
+        "expected": "Insufficient information",
+        "gold": [
+          "it|Status|working",
+          "it|Status|offline"
+        ],
+        "prediction": "Insufficient information",
+        "ms": 0.19437900000002628,
+        "ruleMs": 0.0011527999999998428,
+        "citations": 2,
+        "verified": 2,
+        "rejected": false,
+        "correctExtractions": 2
+      },
+      {
+        "id": "hold-108",
+        "category": "Identity",
+        "left": "They were in Rome during the test.",
+        "right": "They were in Paris during the test.",
+        "expected": "Insufficient information",
+        "gold": [
+          "they|Location|Rome",
+          "they|Location|Paris"
+        ],
+        "prediction": "Insufficient information",
+        "ms": 0.1474990000000389,
+        "ruleMs": 0.0011196999999924628,
+        "citations": 2,
+        "verified": 2,
+        "rejected": false,
+        "correctExtractions": 2
+      },
+      {
+        "id": "hold-109",
+        "category": "Identity",
+        "left": "Someone was present.",
+        "right": "Someone was absent.",
+        "expected": "Insufficient information",
+        "gold": [
+          "someone|Status|present",
+          "someone|Status|absent"
+        ],
+        "prediction": "Insufficient information",
+        "ms": 0.12925300000006246,
+        "ruleMs": 0.001176799999996092,
+        "citations": 2,
+        "verified": 2,
+        "rejected": false,
+        "correctExtractions": 2
+      },
+      {
+        "id": "hold-110",
+        "category": "Identity",
+        "left": "Fan 2 remained inactive during the test.",
+        "right": "Fan 3 was operating during the test.",
+        "expected": "Unrelated claims",
+        "gold": [
+          "fan 2|Status|inactive",
+          "fan 3|Status|operating"
+        ],
+        "prediction": "Unrelated claims",
+        "ms": 0.1701229999999896,
+        "ruleMs": 0.0006319000000075903,
+        "citations": 2,
+        "verified": 2,
+        "rejected": false,
+        "correctExtractions": 2
+      },
+      {
+        "id": "hold-111",
+        "category": "Identity",
+        "left": "Cart 71 held 11 parcels.",
+        "right": "Cart 17 held 16 parcels.",
+        "expected": "Unrelated claims",
+        "gold": [
+          "cart 71|Quantity|11 parcels",
+          "cart 17|Quantity|16 parcels"
+        ],
+        "prediction": "Unrelated claims",
+        "ms": 0.17329799999993156,
+        "ruleMs": 0.0007971999999995205,
+        "citations": 2,
+        "verified": 2,
+        "rejected": false,
+        "correctExtractions": 2
+      },
+      {
+        "id": "hold-112",
+        "category": "Identity",
+        "left": "Ship Alpha was in Lagos.",
+        "right": "Ship Beta was in Lisbon.",
+        "expected": "Unrelated claims",
+        "gold": [
+          "ship alpha|Location|Lagos",
+          "ship beta|Location|Lisbon"
+        ],
+        "prediction": "Unrelated claims",
+        "ms": 0.13348899999994046,
+        "ruleMs": 0.0006149000000050364,
+        "citations": 2,
+        "verified": 2,
+        "rejected": false,
+        "correctExtractions": 2
+      },
+      {
+        "id": "hold-113",
+        "category": "Identity",
+        "left": "She was in blue.",
+        "right": "She was in green.",
+        "expected": "Insufficient information",
+        "gold": [
+          "she|Color|blue",
+          "she|Color|green"
+        ],
+        "prediction": "Insufficient information",
+        "ms": 0.1686409999999796,
+        "ruleMs": 0.0012187999999923704,
+        "citations": 2,
+        "verified": 2,
+        "rejected": false,
+        "correctExtractions": 0
+      },
+      {
+        "id": "hold-114",
+        "category": "Identity",
+        "left": "It weighed 14 pounds.",
+        "right": "It weighed 16 pounds.",
+        "expected": "Insufficient information",
+        "gold": [
+          "it|Quantity|14 pounds",
+          "it|Quantity|16 pounds"
+        ],
+        "prediction": "Insufficient information",
+        "ms": 0.15447999999992135,
+        "ruleMs": 0.0011628000000087012,
+        "citations": 2,
+        "verified": 2,
+        "rejected": false,
+        "correctExtractions": 2
+      },
+      {
+        "id": "hold-115",
+        "category": "Identity",
+        "left": "Alex was present during the check.",
+        "right": "Alexandra was absent during the check.",
+        "expected": "Unrelated claims",
+        "gold": [
+          "alex|Status|present",
+          "alexandra|Status|absent"
+        ],
+        "prediction": "Unrelated claims",
+        "ms": 0.11275799999998526,
+        "ruleMs": 0.000627899999994952,
+        "citations": 2,
+        "verified": 2,
+        "rejected": false,
+        "correctExtractions": 2
+      },
+      {
+        "id": "hold-116",
+        "category": "Identity",
+        "left": "This was open during inspection.",
+        "right": "This was closed during inspection.",
+        "expected": "Insufficient information",
+        "gold": [
+          "this|Status|open",
+          "this|Status|closed"
+        ],
+        "prediction": "Insufficient information",
+        "ms": 0.11634299999991526,
+        "ruleMs": 0.001308900000003632,
+        "citations": 2,
+        "verified": 2,
+        "rejected": false,
+        "correctExtractions": 2
+      },
+      {
+        "id": "hold-117",
+        "category": "Missing context",
+        "left": "Basket A held 62 pieces.",
+        "right": "Basket A contained 55 pieces.",
+        "expected": "Possible contradiction",
+        "gold": [
+          "basket a|Quantity|62 pieces",
+          "basket a|Quantity|55 pieces"
+        ],
+        "prediction": "Possible contradiction",
+        "ms": 0.1444649999999683,
+        "ruleMs": 0.010136099999999714,
+        "citations": 2,
+        "verified": 2,
+        "rejected": false,
+        "correctExtractions": 2
+      },
+      {
+        "id": "hold-118",
+        "category": "Missing context",
+        "left": "Press Q was out of service.",
+        "right": "Press Q remained functional.",
+        "expected": "Possible contradiction",
+        "gold": [
+          "press q|Status|out of service",
+          "press q|Status|functional"
+        ],
+        "prediction": "Possible contradiction",
+        "ms": 0.2390060000000176,
+        "ruleMs": 0.005446099999994658,
+        "citations": 2,
+        "verified": 2,
+        "rejected": false,
+        "correctExtractions": 2
+      },
+      {
+        "id": "hold-119",
+        "category": "Missing context",
+        "left": "The network switch was disabled.",
+        "right": "The network switch was enabled.",
+        "expected": "Possible contradiction",
+        "gold": [
+          "network switch|Status|disabled",
+          "network switch|Status|enabled"
+        ],
+        "prediction": "Possible contradiction",
+        "ms": 0.16075000000000728,
+        "ruleMs": 0.009081500000002051,
+        "citations": 2,
+        "verified": 2,
+        "rejected": false,
+        "correctExtractions": 2
+      },
+      {
+        "id": "hold-120",
+        "category": "Missing context",
+        "left": "The shuttle was black.",
+        "right": "The shuttle was orange.",
+        "expected": "Possible contradiction",
+        "gold": [
+          "shuttle|Color|black",
+          "shuttle|Color|orange"
+        ],
+        "prediction": "Possible contradiction",
+        "ms": 0.15973699999995006,
+        "ruleMs": 0.004113199999994777,
+        "citations": 2,
+        "verified": 2,
+        "rejected": false,
+        "correctExtractions": 2
+      },
+      {
+        "id": "hold-121",
+        "category": "Missing context",
+        "left": "Kayak W was at Slip 4.",
+        "right": "Kayak W was at Slip 8.",
+        "expected": "Possible contradiction",
+        "gold": [
+          "kayak w|Location|Slip 4",
+          "kayak w|Location|Slip 8"
+        ],
+        "prediction": "Possible contradiction",
+        "ms": 0.20401300000003175,
+        "ruleMs": 0.0076192999999989295,
+        "citations": 2,
+        "verified": 2,
+        "rejected": false,
+        "correctExtractions": 2
+      },
+      {
+        "id": "hold-122",
+        "category": "Missing context",
+        "left": "The main entrance was fully open.",
+        "right": "The main entrance was partially open.",
+        "expected": "Possible contradiction",
+        "gold": [
+          "main entrance|Status|fully open",
+          "main entrance|Status|partially open"
+        ],
+        "prediction": "Possible contradiction",
+        "ms": 0.1814200000000028,
+        "ruleMs": 0.005422099999998408,
+        "citations": 2,
+        "verified": 2,
+        "rejected": false,
+        "correctExtractions": 2
+      },
+      {
+        "id": "hold-123",
+        "category": "Missing context",
+        "left": "The vent fan was powered down.",
+        "right": "The vent fan was operating.",
+        "expected": "Possible contradiction",
+        "gold": [
+          "vent fan|Status|powered down",
+          "vent fan|Status|operating"
+        ],
+        "prediction": "Possible contradiction",
+        "ms": 0.13152600000000803,
+        "ruleMs": 0.004058000000009087,
+        "citations": 2,
+        "verified": 2,
+        "rejected": false,
+        "correctExtractions": 2
+      },
+      {
+        "id": "hold-124",
+        "category": "Missing context",
+        "left": "Employee R was absent.",
+        "right": "Employee R was present.",
+        "expected": "Possible contradiction",
+        "gold": [
+          "employee r|Status|absent",
+          "employee r|Status|present"
+        ],
+        "prediction": "Possible contradiction",
+        "ms": 0.15217700000005152,
+        "ruleMs": 0.004106100000001334,
+        "citations": 2,
+        "verified": 2,
+        "rejected": false,
+        "correctExtractions": 2
+      },
+      {
+        "id": "hold-125",
+        "category": "Missing context",
+        "left": "Van Y carried 40 packages.",
+        "right": "Van Y carried 6 packages.",
+        "expected": "Possible contradiction",
+        "gold": [
+          "van y|Quantity|40 packages",
+          "van y|Quantity|6 packages"
+        ],
+        "prediction": "Possible contradiction",
+        "ms": 0.16846099999997932,
+        "ruleMs": 0.005013499999995475,
+        "citations": 2,
+        "verified": 2,
+        "rejected": false,
+        "correctExtractions": 2
+      },
+      {
+        "id": "hold-126",
+        "category": "Missing context",
+        "left": "The north shutter remained open.",
+        "right": "The north shutter was closed.",
+        "expected": "Possible contradiction",
+        "gold": [
+          "north shutter|Status|open",
+          "north shutter|Status|closed"
+        ],
+        "prediction": "Possible contradiction",
+        "ms": 0.22834999999997763,
+        "ruleMs": 0.006116099999997004,
         "citations": 2,
         "verified": 2,
         "rejected": false,
@@ -1218,45 +3200,47 @@
       }
     ],
     "stats": {
-      "ruleMean": 0.0032742066666666386,
-      "extractionAccuracy": 0.96875,
-      "accuracy": 0.9375,
+      "ruleMean": 0.004571750400000384,
+      "extractionAccuracy": 0.9801587301587301,
+      "accuracy": 0.9841269841269841,
+      "definitePrecision": 1,
+      "definiteRecall": 0.9666666666666667,
       "precision": 1,
-      "recall": 0.875,
-      "f1": 0.9333333333333333,
+      "recall": 1,
+      "f1": 1,
       "falsePositiveRate": 0,
-      "abstention": 0.1875,
+      "abstention": 0.12698412698412698,
       "citationValidity": 1,
-      "average": 0.09582012499999948,
-      "p50": 0.0806299999999851,
-      "p95": 0.20092900000003056,
+      "average": 0.1684779841269851,
+      "p50": 0.14181100000007518,
+      "p95": 0.31220500000000584,
       "matrix": [
         [
-          4,
+          29,
+          1,
           0,
           0,
+          0
+        ],
+        [
+          0,
+          29,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          28,
           1,
           0
         ],
         [
           0,
-          3,
           0,
           0,
-          0
-        ],
-        [
-          0,
-          0,
-          3,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0,
-          2,
+          15,
           0
         ],
         [
@@ -1264,13 +3248,13 @@
           0,
           0,
           0,
-          3
+          23
         ]
       ],
       "categories": [
         {
           "name": "Equipment",
-          "correct": 1,
+          "correct": 2,
           "total": 2
         },
         {
@@ -1300,22 +3284,68 @@
         },
         {
           "name": "Identity",
-          "correct": 1,
-          "total": 1
+          "correct": 11,
+          "total": 11
         },
         {
           "name": "Negation",
-          "correct": 1,
-          "total": 1
+          "correct": 11,
+          "total": 11
         },
         {
           "name": "Modality",
           "correct": 1,
           "total": 1
+        },
+        {
+          "name": "Shared events",
+          "correct": 10,
+          "total": 10
+        },
+        {
+          "name": "Different timestamps",
+          "correct": 10,
+          "total": 10
+        },
+        {
+          "name": "Temporal uncertainty",
+          "correct": 10,
+          "total": 10
+        },
+        {
+          "name": "Changing conditions",
+          "correct": 10,
+          "total": 10
+        },
+        {
+          "name": "Location",
+          "correct": 9,
+          "total": 10
+        },
+        {
+          "name": "Quantities",
+          "correct": 10,
+          "total": 10
+        },
+        {
+          "name": "Estimates and ranges",
+          "correct": 10,
+          "total": 10
+        },
+        {
+          "name": "Paraphrases",
+          "correct": 9,
+          "total": 10
+        },
+        {
+          "name": "Missing context",
+          "correct": 10,
+          "total": 10
         }
       ]
     }
   },
+  "comparison": null,
   "baseline": null,
   "hybrid": null,
   "baselineStatus": "Not Run · OpenRouter key missing"

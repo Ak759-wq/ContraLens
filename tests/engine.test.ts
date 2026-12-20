@@ -161,7 +161,27 @@ describe("Rule comparisons", () => {
   });
   it("evaluates the full synthetic dataset and detects invalid citations", async () => {
     const r = await evaluate();
-    expect(r.rows.length).toBeGreaterThanOrEqual(120);
+    expect(r.rows).toHaveLength(156);
+    const { rows, stats } = r.heldout;
+    expect(rows.length).toBeGreaterThanOrEqual(100);
+    const signature = (pair: { left: string; right: string }) =>
+      [pair.left, pair.right].sort().join("\n");
+    const original = new Set(r.rows.map(signature));
+    expect(rows.some((x) => original.has(signature(x)))).toBe(false);
+    expect(new Set(rows.map(signature)).size).toBe(rows.length);
+    expect(new Set(rows.map((x) => x.id)).size).toBe(rows.length);
+    expect(new Set(rows.map((x) => x.expected)).size).toBe(5);
+    expect(rows.every((x) => x.correctExtractions !== undefined)).toBe(true);
+    const predicted = rows.filter((x) => x.prediction === "Contradiction");
+    const actual = rows.filter((x) => x.expected === "Contradiction");
+    const hits = predicted.filter((x) => x.prediction === x.expected).length;
+    expect(stats.definitePrecision).toBe(
+      predicted.length ? hits / predicted.length : null,
+    );
+    expect(stats.definiteRecall).toBe(hits / actual.length);
+    expect(stats.accuracy).toBe(
+      rows.filter((x) => x.prediction === x.expected).length / rows.length,
+    );
     expect(r.rows.filter((x) => x.rejected)).toHaveLength(12);
     expect(r.stats.matrix.flat().reduce((a, b) => a + b)).toBe(r.rows.length);
     expect(r.baseline).toBeNull();

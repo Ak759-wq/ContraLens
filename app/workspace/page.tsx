@@ -105,7 +105,7 @@ export default function Work() {
         refresh(d);
         choose(
           (c || d.cases.find((x) => !x.archived) || d.cases[0])?.id || "",
-          demo !== null ? 3 : 0,
+          c && demo !== null ? 3 : 0,
         );
         if (demo !== null) history.replaceState(null, "", "/workspace");
       })
@@ -176,8 +176,19 @@ export default function Work() {
       </div>
     );
   const c = data.cases.find((x) => x.id === id) || data.cases[0],
-    i = c ? page : 1,
+    i = page,
     Page = components[i];
+  async function openPage(index: number) {
+    if (c || [0, 1, 9].includes(index)) {
+      go(index);
+      return;
+    }
+    // Only enter the fictional case on an explicit visit to a case tool.
+    if (busy) return;
+    menu(false);
+    const demo = await change("cases", "POST", { demo: 0 });
+    if (demo) choose(demo.id, index);
+  }
   const open = (d: Doc, a?: Claim) => {
     search(null);
     show({ d, a });
@@ -227,10 +238,11 @@ export default function Work() {
               return (
                 <button
                   key={p}
-                  disabled={!c && j !== 1}
+                  aria-current={i === j ? "page" : undefined}
+                  aria-label={p}
                   title={p}
                   className={j === i ? "current" : ""}
-                  onClick={() => go(j)}
+                  onClick={() => openPage(j)}
                 >
                   <Icon />
                   <span>{p}</span>
@@ -241,6 +253,7 @@ export default function Work() {
           <div className="railFoot">
             <small>{analysisMode(c)}</small>
             <span>{data.storage}</span>
+            {!c && <p>Case tools open the fictional warehouse demo.</p>}
           </div>
         </aside>
         <div className="main">
@@ -300,7 +313,10 @@ export default function Work() {
               {light ? <Moon /> : <Sun />}
             </B>
           </header>
-          <main key={c?.id + i + focus} className="content stack">
+          <main
+            key={[c?.id || "welcome", i, focus].join(":")}
+            className="content stack"
+          >
             <div className="row between">
               <h1>{pages[i]}</h1>
               <span className="mode">
@@ -313,7 +329,7 @@ export default function Work() {
                 {c.modelWarning}
               </p>
             )}
-            <Page />
+            {!c && i === 0 ? <Cases welcome /> : <Page />}
           </main>
         </div>
         {source && <SourceView {...source} close={() => show(undefined)} />}

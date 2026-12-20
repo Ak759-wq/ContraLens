@@ -49,7 +49,7 @@ const fs = require("fs");
     await shot("graph");
     await click("Cases");
     await click("New case");
-    await p.getByLabel("Case name").fill("Fictional depot");
+    await p.getByLabel("Case name").fill("Fictional lighthouse resupply");
     await click("Create case");
     await wait("Drop files here");
     await p.locator("input[type=file]").setInputFiles([
@@ -57,42 +57,79 @@ const fs = require("fs");
         name: "log.txt",
         mimeType: "text/plain",
         buffer: Buffer.from(
-          "Shipment B contained 100 boxes.\nThe gate was closed.",
+          "Locker 89 contained 47 packages on 2026-08-17 at 10:15.\nSignal tower R remained offline during the coastal inspection.",
         ),
       },
       {
         name: "other.txt",
         mimeType: "text/plain",
         buffer: Buffer.from(
-          "Shipment B contained 110 boxes.\nThe gate was open.",
+          "Locker 89 contained 39 packages on August 17, 2026 at 10:15 AM.\nSignal tower R was operating during the coastal inspection.",
         ),
       },
     ]);
     await wait("other.txt");
-    await Promise.all([p.waitForResponse((r) => r.url().endsWith("/extract") && r.ok()),p.locator('[title="Reprocess"]').first().click()]);
-    await Promise.all([p.waitForResponse((r) => r.url().endsWith("/analyze") && r.ok()),click("Run analysis")]);
+    const uploads = p.locator("input[type=file]");
+    await uploads.setInputFiles({
+      name: "copy.txt",
+      mimeType: "text/plain",
+      buffer: Buffer.from(
+        "Locker 89 contained 47 packages on 2026-08-17 at 10:15.\nSignal tower R remained offline during the coastal inspection.",
+      ),
+    });
+    await wait("Duplicate evidence");
+    await click("Dismiss message");
+    await uploads.setInputFiles({
+      name: "invalid.pdf",
+      mimeType: "application/pdf",
+      buffer: Buffer.from("invalid"),
+    });
+    await wait("Unable to read");
+    await click("Dismiss message");
+    await wait("Documents (2)");
+    await Promise.all([
+      p.waitForResponse((r) => r.url().endsWith("/extract") && r.ok()),
+      p.locator('[title="Reprocess"]').first().click(),
+    ]);
+    await Promise.all([
+      p.waitForResponse((r) => r.url().endsWith("/analyze") && r.ok()),
+      click("Run analysis"),
+    ]);
     await click("Contradictions");
     await wait("Normalized intervals");
-    await p.getByLabel("Search findings").fill("gate");
+    await p.getByLabel("Search findings").fill("tower");
     await wait("State vocabulary");
+    await wait("Shared event");
+    await p.getByRole("button", { name: "log.txt · ¶ 2" }).first().click();
+    await p
+      .locator('[role="dialog"] mark')
+      .getByText("offline")
+      .or(p.locator('[role="dialog"] mark').filter({ hasText: "offline" }))
+      .first()
+      .waitFor();
+    await click("Close");
     await p.getByLabel("Search findings").fill("");
     await p.getByLabel("All types").selectOption({ label: "Quantity" });
     await wait("Normalized intervals");
     await p
       .getByPlaceholder("Add an investigator note…")
-      .fill("Check manifest.");
+      .fill("Ask for the supply sheet.");
     await click("Confirm inconsistency");
     await wait("decision · Confirmed");
-    await p.locator(".item").filter({hasText:"Check manifest."}).first().waitFor();
+    await p
+      .locator(".item")
+      .filter({ hasText: "Ask for the supply sheet." })
+      .first()
+      .waitFor();
     await p.reload({ waitUntil: "networkidle" });
     await click("Contradictions");
-    await wait("Check manifest.");
+    await wait("Ask for the supply sheet.");
     await click("Undo decision");
     await wait("· undo · Pending");
     await click("Request clarification");
     await wait("decision · Clarification requested");
     await click("Claim Matrix");
-    await p.getByText("100 boxes", { exact: true }).first().click();
+    await p.getByText("47 packages", { exact: true }).first().click();
     await p.getByRole("dialog").waitFor();
     await click("Close");
     await click("Evidence Graph");
@@ -120,12 +157,41 @@ const fs = require("fs");
         JSON.parse(raw).case.findings[0].status !== "Clarification requested"
       )
         throw Error("Missing review");
+      if (ext === "JSON") {
+        const cited = JSON.parse(raw).case;
+        if (
+          cited.docs.length !== 2 ||
+          cited.findings.filter((f) => f.result === "Contradiction").length !==
+            2
+        )
+          throw Error("Expected two definite conflicts");
+        for (const d of cited.docs)
+          for (const a of d.claims) {
+            if (
+              a.sourceExcerpt !==
+              d.text.slice(
+                a.sourceLocation.characterStart,
+                a.sourceLocation.characterEnd,
+              )
+            )
+              throw Error("Wrong excerpt");
+          }
+      }
       if (ext === "PDF" && raw.slice(0, 4).toString() !== "%PDF")
         throw Error("Invalid PDF");
     }
     await click("Engine Evaluation");
     await click("Run evaluation");
     await wait("Confusion matrix");
+    await wait("Five-class accuracy");
+    await wait("Definite recall");
+    await p
+      .getByText("Historical regression comparison", { exact: false })
+      .click();
+    await wait("156 pairs");
+    await p
+      .getByText("Historical regression comparison", { exact: false })
+      .click();
     await shot("bench");
     await click("Switch theme");
     await click("Overview");
@@ -146,6 +212,9 @@ const fs = require("fs");
     ]) {
       await click("Open menu");
       await click(item);
+      await p
+        .getByRole("heading", { level: 1, name: item, exact: true })
+        .waitFor();
       await p.waitForTimeout(120);
       if (
         await p.evaluate(
@@ -215,12 +284,68 @@ const fs = require("fs");
         c.findings.length,
       );
     }
-    const other = await b.newPage();
-    await other.goto(origin + "/workspace", { waitUntil: "networkidle" });
-    await other
-      .getByText("No cases here yet", { exact: false })
-      .waitFor({ timeout: 10000 });
-    await other.close();
+    for (const mobile of [false, true]) {
+      const other = await b.newPage({
+        hasTouch: true,
+        viewport: mobile
+          ? { width: 375, height: 812 }
+          : { width: 1366, height: 880 },
+      });
+      other.setDefaultTimeout(15000);
+      const tap = (name) =>
+        other.getByRole("button", { name, exact: true }).first().tap();
+      const nav = async (name) => {
+        if (mobile) await tap("Open menu");
+        await tap(name);
+        await other
+          .getByRole("heading", { level: 1, name, exact: true })
+          .waitFor();
+      };
+      await other.goto(origin + "/workspace", { waitUntil: "networkidle" });
+      await other
+        .getByText("Start an investigation", { exact: true })
+        .waitFor();
+      if (
+        (await other.locator(".demoChoice").count()) !== 3 ||
+        (await other.locator("nav button:disabled").count())
+      )
+        throw Error("Fresh workspace navigation");
+      await nav("Engine Evaluation");
+      await nav("Cases");
+      await nav("Overview");
+      if (mobile) {
+        await nav("Evidence Graph");
+        await other.getByText("Connected evidence").waitFor();
+      } else {
+        await tap("Try the demo investigation");
+        await other
+          .getByText("Normalized intervals", { exact: false })
+          .first()
+          .waitFor();
+      }
+      for (const name of [
+        "Overview",
+        "Cases",
+        "Evidence",
+        "Contradictions",
+        "Timeline",
+        "Evidence Graph",
+        "Claim Matrix",
+        "Investigation Assistant",
+        "Reports",
+        "Engine Evaluation",
+        "Settings",
+      ]) {
+        await nav(name);
+        if (
+          await other.evaluate(
+            () => document.documentElement.scrollWidth > innerWidth,
+          )
+        )
+          throw Error("Overflow on " + name);
+      }
+      await other.close();
+    }
     if (errs.length) throw Error("Browser errors");
     console.log("Passed all browser checks");
   } catch (e) {

@@ -10,7 +10,7 @@ import {
   Invalid,
 } from "./types";
 import { digest } from "./parser";
-import { clean } from "./normalize";
+import { clean, eventKey } from "./normalize";
 import { modelConfigured, classify } from "./model";
 export function contextFor(a: Claim, b: Claim) {
   const entity =
@@ -33,8 +33,8 @@ export function contextFor(a: Claim, b: Claim) {
   );
   const namedEvent = !!(
     a.eventId &&
-    /^during\b|\d/i.test(a.eventId) &&
-    clean(a.eventId) === clean(b.eventId) &&
+    /^(?:during\b|[a-z][\w -]*\d)/i.test(eventKey(a.eventId)) &&
+    eventKey(a.eventId) === eventKey(b.eventId) &&
     !/^(before |after |arrived$|left$|departed$|received$|weighed$|started$|ended$|shipped$|delivered$|lifted$|occurred$)/i.test(
       a.eventId,
     )
@@ -135,7 +135,7 @@ export function compare(
     [a, b].some(
       (x) =>
         x.polarity === "negative" &&
-        /^(?:out of service|offline|stopped|disabled|inoperative|inactive|broken|damaged)$/i.test(
+        /^(?:out of service|powered down|powered off|offline|stopped|disabled|inoperative|inactive|broken|damaged)$/i.test(
           x.value,
         ),
     ) &&

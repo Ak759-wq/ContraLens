@@ -332,86 +332,189 @@ export function Evaluation() {
       setBusy("");
     }
   }
-  const r = data.run;
+  const r =
+    data.run?.heldout?.stats.definiteRecall !== undefined
+      ? data.run
+      : undefined;
+  const skipped = !data.live
+    ? "Not Run · OpenRouter key missing"
+    : "Not Run · comparison off";
   return (
     <>
       <section className="panel stack">
-        <h3>Synthetic benchmark</h3>
-        <p>
-          Five-way classification across labeled pairs. Only synthetic examples
-          are evaluated. Precision, recall and F1 combine both conflict classes.
-          Latency is measured per pair.
-        </p>
-        {data.live && (
-          <label>
-            <input
-              type="checkbox"
-              checked={baseline}
-              onChange={(e) => toggle(e.target.checked)}
-            />{" "}
-            Compare LLM-only and hybrid on held-out examples (uses API credits)
-          </label>
-        )}
-        <div className="row">
+        <div className="row between">
+          <div>
+            <h2>Context-aware benchmark</h2>
+            <p>
+              Five outcomes on fictional statement pairs. Runs the deterministic
+              pipeline from text extraction to verdict.
+            </p>
+          </div>
           <B disabled={busy} onClick={run} variant="default">
             <Play />
             Run evaluation
           </B>
-          <span>
-            LLM-only · {r?.baseline?.model || r?.baselineStatus || "Not Run"}
-            <br />
-            Hybrid · {r?.hybrid?.model || r?.baselineStatus || "Not Run"}
-          </span>
         </div>
+        {data.live && (
+          <label className="benchmarkOption">
+            <input
+              type="checkbox"
+              checked={baseline}
+              onChange={(e) => toggle(e.target.checked)}
+            />
+            Compare LLM-only and hybrid on the original 16 context examples.
+            Provider limits and charges may apply.
+          </label>
+        )}
+        <small>
+          LLM-only · {r?.baseline?.model || r?.baselineStatus || skipped} &nbsp;
+          / &nbsp; Hybrid · {r?.hybrid?.model || r?.baselineStatus || skipped}
+        </small>
       </section>
       {!r ? (
-        <Empty>Run the benchmark to measure results.</Empty>
+        <Empty>
+          {data.run
+            ? "This saved run predates the expanded benchmark. Run evaluation to update it."
+            : "Run evaluation to measure context-aware performance and compare historical results."}
+        </Empty>
       ) : (
         <>
-          {r.heldout && <Scores r={{ ...r, ...r.heldout }} />}
-          {r.baseline && <Scores r={{ ...r, ...r.baseline }} />}
-          {r.hybrid && <Scores r={{ ...r, ...r.hybrid }} />}
-          <p>
-            The original regression set assumes a shared event for many undated
-            pairs. Its strict labels are preserved. A provisional conflict
-            counts as a five-class error when the label requires a definite one.
-          </p>
-          <Scores r={r} />
+          <Scores r={r.heldout} date={r.date} />
+          <details className="panel benchmarkDetails">
+            <summary>
+              Historical regression comparison · {r.rows.length} pairs
+            </summary>
+            <div className="stack">
+              <p>
+                Original labels are unchanged. {r.stats.matrix[0][1]} definite
+                labels now receive provisional alerts because shared timing or
+                event identity is unverified. These include undated counts,
+                states and locations, and arrivals that may represent different
+                trips. A provisional alert is a five-class error when the
+                expected outcome is definite.
+              </p>
+              <Scores r={r} date={r.date} historical />
+            </div>
+          </details>
+          {r.comparison && (
+            <details className="panel benchmarkDetails">
+              <summary>
+                Model comparison · {r.comparison.rows.length} shared examples
+              </summary>
+              <div className="stack">
+                {[r.comparison, r.baseline, r.hybrid].map(
+                  (item) =>
+                    item && <Scores key={item.model} r={item} date={r.date} />,
+                )}
+              </div>
+            </details>
+          )}
         </>
       )}
     </>
   );
 }
-function Scores({ r }: { r: Run }) {
-  const s = r.stats,
-    failed = r.rows.filter((x) => x.prediction !== x.expected);
+function Scores({
+  r,
+  date,
+  historical = false,
+}: {
+  r: Run["heldout"];
+  date: string;
+  historical?: boolean;
+}) {
+  const s = r.stats;
+  const failed = r.rows.filter((x) => x.prediction !== x.expected);
+  const misses = r.rows.filter(
+    (x) => x.correctExtractions !== undefined && x.correctExtractions < 2,
+  );
+  const metrics: [string, number | null | undefined][] = [
+    ["Five-class accuracy", s.accuracy],
+    ["Definite precision", s.definitePrecision],
+    ["Definite recall", s.definiteRecall],
+    ["Combined conflict F1", s.f1],
+    ["Extraction accuracy", s.extractionAccuracy],
+    ["Citation validity", s.citationValidity],
+    ["Abstention rate", s.abstention],
+    ["False-positive rate", s.falsePositiveRate],
+  ];
+  const pct = (v: number) => (v * 100).toFixed(2) + "%";
   return (
     <>
-      <h3>{r.model}</h3>
-      <p>
-        {r.rows.length} pairs · {failed.length} errors · {time(r.date)}
-        <br />
-        End-to-end times include text processing per pair.{" "}
-        {s.ruleMean !== undefined &&
-          "Rule mean measures only the comparator on eligible pairs. "}
-        {s.extractionAccuracy !== undefined &&
-          "Extraction accuracy measures exact subject, predicate and value per statement. "}
-        Citation validity checks text matches.
-      </p>
-      <div className="metrics">
-        {Object.entries(s)
-          .filter(([, v]) => typeof v === "number")
-          .map(([k, v]) => (
-            <div key={k}>
-              <span>{k.replace(/([A-Z])/g, " $1")}</span>
-              <strong>
-                {["average", "p50", "p95", "ruleMean"].includes(k)
-                  ? Number(v).toFixed(k === "ruleMean" ? 4 : 2) + " ms"
-                  : (Number(v) * 100).toFixed(1) + "%"}
-              </strong>
+      <div>
+        <h3>
+          {r.model} · {r.rows.length} pairs
+        </h3>
+        <p>
+          {r.rows.length - failed.length} exact classifications ·{" "}
+          {failed.length} errors · {time(date)}
+        </p>
+      </div>
+      <div className="metrics evalMetrics">
+        {metrics.map(([name, value]) => (
+          <div key={name}>
+            <span>{name}</span>
+            <strong>{value == null ? "N/A" : pct(value)}</strong>
+          </div>
+        ))}
+      </div>
+      <div className="metricNotes">
+        <p>
+          <b>Definite precision and recall</b> count only “Contradiction”.
+          Combined conflict F1 groups definite and possible contradictions.
+          Combined precision {pct(s.precision)} · recall {pct(s.recall)}.
+        </p>
+        <p>
+          {s.extractionAccuracy === undefined
+            ? historical
+              ? "The historical set has no extraction labels. "
+              : "The direct model produces no atomic claims. "
+            : "Extraction requires an exact subject, attribute and value per source. "}
+          Citation validity checks quoted text. “Insufficient information”
+          counts as abstention.
+        </p>
+        <small>
+          End-to-end per pair · mean {s.average.toFixed(3)} ms · median{" "}
+          {s.p50.toFixed(3)} ms · p95 {s.p95.toFixed(3)} ms{" "}
+          {s.ruleMean !== undefined &&
+            " · Comparator mean " +
+              s.ruleMean.toFixed(4) +
+              " ms per eligible pair"}
+        </small>
+      </div>
+      <section className="panel">
+        <details open={failed.length > 0 && failed.length <= 5}>
+          <summary className={failed.length ? "bad" : "good"}>
+            Classification failures ({failed.length})
+          </summary>
+          {failed.map((x) => (
+            <div key={x.id} className="item">
+              <small>
+                {x.id} · {x.category}
+              </small>
+              <div>
+                {x.left} / {x.right}
+              </div>
+              <p>
+                Expected {x.expected} · Predicted {x.prediction}
+              </p>
             </div>
           ))}
-      </div>
+        </details>
+        {misses.length > 0 && (
+          <details className="extractionFailures">
+            <summary>Pairs with extraction errors ({misses.length})</summary>
+            {misses.map((x) => (
+              <div key={x.id} className="item">
+                <small>
+                  {x.id} · {x.correctExtractions} of 2 sources matched
+                </small>
+                {x.left} / {x.right}
+              </div>
+            ))}
+          </details>
+        )}
+      </section>
       <section className="panel scroll">
         <h3>Confusion matrix</h3>
         <table>
@@ -447,19 +550,6 @@ function Scores({ r }: { r: Run }) {
             </b>
           </div>
         ))}
-      </section>
-      <section className="panel">
-        <details open={failed.length < 8}>
-          <summary className="bad">Failed examples ({failed.length})</summary>
-          {failed.map((x) => (
-            <div key={x.id} className="item">
-              {x.left} / {x.right}
-              <p>
-                Expected {x.expected} · Predicted {x.prediction}
-              </p>
-            </div>
-          ))}
-        </details>
       </section>
     </>
   );

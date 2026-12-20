@@ -38,7 +38,7 @@ import {
   short,
 } from "../lib/types";
 import { demos } from "../lib/demo";
-export function Cases() {
+export function Cases({ welcome = false }: { welcome?: boolean } = {}) {
   const { c, choose, change, busy, refresh, error, data } = useApp();
   const [editing, set] = useState<Case | null | undefined>(),
     [q, search] = useState(""),
@@ -54,7 +54,7 @@ export function Cases() {
   );
   async function create(demo: number) {
     const x = await change("cases", "POST", { demo });
-    if (x) choose(x.id);
+    if (x) choose(x.id, 3);
   }
   async function remove(x: Case) {
     if (
@@ -72,76 +72,142 @@ export function Cases() {
       error(String(e));
     }
   }
+  const start = (
+    <B
+      variant={welcome ? "outline" : "default"}
+      disabled={busy}
+      onClick={() => set(null)}
+    >
+      <Plus />
+      New case
+    </B>
+  );
+  const examples = (
+    <div className="demoChoices">
+      {demos.map((d, i) => (
+        <button
+          key={d.name}
+          disabled={busy}
+          onClick={() => create(i)}
+          className="demoChoice"
+        >
+          <span
+            className="demoImage"
+            style={{ backgroundImage: "url(/" + i + ".webp)" }}
+          />
+          <span className="demoSummary">
+            <small>
+              Case 0{i + 1} · {d.category}
+            </small>
+            <strong>{d.name}</strong>
+            <span>{d.description}</span>
+            <small>
+              {d.docs.length} documents <ArrowRight size={16} />
+            </small>
+          </span>
+        </button>
+      ))}
+    </div>
+  );
   return (
     <>
-      <div className="row between">
-        <div className="row">
-          <input
-            aria-label="Search cases"
-            placeholder="Search cases"
-            value={q}
-            onChange={(e) => search(e.target.value)}
-          />
-          <Filters
-            label="All categories"
-            value={filter}
-            set={by}
-            options={unique(data.cases.map((x) => x.category))}
-          />
-          <B onClick={() => toggle(!archive)}>
-            {archive ? "Active" : "Archived"} cases
-          </B>
-        </div>
-        <B variant="default" onClick={() => set(null)}>
-          <Plus />
-          New case
-        </B>
-      </div>
-      <section className="panel">
-        {list.map((x) => (
-          <div className="row item between" key={x.id}>
-            <button className="caseLink" onClick={() => choose(x.id)}>
-              <span className="mono">
-                {x.demo !== undefined ? "DEMO · " : ""}CASE-{short(x.id)} ·{" "}
-                {x.category}
-              </span>
-              <h3>{x.name}</h3>
-              <p>{x.description}</p>
-              <small>
-                {x.docs.length} documents · {x.findings.filter(conflict).length}{" "}
-                potential conflicts
-              </small>
-            </button>
+      {!c && (
+        <section className="panel introCase">
+          <h2>{welcome ? "Start an investigation" : "No cases here yet"}</h2>
+          <p>
+            Two records give different counts for the same shipment. Compare the
+            original statements and review the discrepancy.
+          </p>
+          <div className="row">
+            <B disabled={busy} variant="default" onClick={() => create(0)}>
+              Try the demo investigation <ArrowRight />
+            </B>
+            {start}
+          </div>
+        </section>
+      )}
+      {c && (
+        <>
+          <div className="row between">
             <div className="row">
-              <B size="icon" title="Edit case" onClick={() => set(x)}>
-                <Pencil />
-              </B>
-              <B
-                size="icon"
-                title={archive ? "Restore" : "Archive"}
-                onClick={() =>
-                  confirm((archive ? "Restore " : "Archive ") + x.name + "?") &&
-                  change("cases/" + x.id, "PATCH", { archived: !archive })
-                }
-              >
-                {archive ? <RotateCcw /> : <Archive />}
-              </B>
-              <B title="Delete case" size="icon" onClick={() => remove(x)}>
-                <Trash2 />
-              </B>
-              <B onClick={() => choose(x.id)}>
-                Open
-                <ArrowRight />
+              <input
+                aria-label="Search cases"
+                placeholder="Search cases"
+                value={q}
+                onChange={(e) => search(e.target.value)}
+              />
+              <Filters
+                label="All categories"
+                value={filter}
+                set={by}
+                options={unique(data.cases.map((x) => x.category))}
+              />
+              <B onClick={() => toggle(!archive)}>
+                {archive ? "Active" : "Archived"} cases
               </B>
             </div>
+            {start}
           </div>
-        ))}
-        {!list.length && (
-          <Empty>
-            No cases here yet. Create a case or choose a fictional demo below.
-          </Empty>
+          <section className="panel">
+            {list.map((x) => (
+              <div className="row item between" key={x.id}>
+                <button className="caseLink" onClick={() => choose(x.id)}>
+                  <span className="mono">
+                    {x.demo !== undefined ? "DEMO · " : ""}CASE-{short(x.id)} ·{" "}
+                    {x.category}
+                  </span>
+                  <h3>{x.name}</h3>
+                  <p>{x.description}</p>
+                  <small>
+                    {x.docs.length} documents ·{" "}
+                    {x.findings.filter(conflict).length} potential conflicts
+                  </small>
+                </button>
+                <div className="row">
+                  <B size="icon" title="Edit case" onClick={() => set(x)}>
+                    <Pencil />
+                  </B>
+                  <B
+                    size="icon"
+                    title={archive ? "Restore" : "Archive"}
+                    onClick={() =>
+                      confirm(
+                        (archive ? "Restore " : "Archive ") + x.name + "?",
+                      ) &&
+                      change("cases/" + x.id, "PATCH", { archived: !archive })
+                    }
+                  >
+                    {archive ? <RotateCcw /> : <Archive />}
+                  </B>
+                  <B title="Delete case" size="icon" onClick={() => remove(x)}>
+                    <Trash2 />
+                  </B>
+                  <B onClick={() => choose(x.id)}>
+                    Open
+                    <ArrowRight />
+                  </B>
+                </div>
+              </div>
+            ))}
+            {!list.length && (
+              <Empty>
+                No cases here yet. Create a case or choose a fictional demo
+                below.
+              </Empty>
+            )}
+          </section>
+        </>
+      )}
+      <div className="demoHeading">
+        <h3>{c ? "Load a fresh demo case" : "Explore fictional cases"}</h3>
+        {!c && (
+          <p>
+            Choose a case to open its contradictions. Case tools in the menu
+            open the warehouse demo until you select a case.
+          </p>
         )}
-      </section>
+      </div>
+      {examples}
       <p>
         {data.storage}.{" "}
         {data.storage.startsWith("Browser") &&
@@ -149,15 +215,6 @@ export function Cases() {
         Use fictional evidence only.{" "}
         {data.live && "New investigations send evidence to OpenRouter."}
       </p>
-      <h3>Load a fresh demo case</h3>
-      <div className="row">
-        {demos.map((d, i) => (
-          <B key={i} disabled={busy} onClick={() => create(i)}>
-            <Plus />
-            {d.category}
-          </B>
-        ))}
-      </div>
       {editing !== undefined && (
         <Modal
           title={editing ? "Edit case" : "New case"}

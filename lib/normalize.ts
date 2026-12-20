@@ -111,8 +111,8 @@ export const statusGroups = [
   ["intact|unbroken|undamaged", "broken|damaged"],
   ["fully open|partially open|partly open|ajar|open|opened", "closed|shut"],
   [
-    "in service|in operation|powered on|online|engaged|enabled|active|on|operating|running|operational|functional|working",
-    "out of service|out of order|shut down|powered off|offline|disengaged|disabled|inactive|off|stopped|inoperative|nonfunctional",
+    "in service|in operation|powered on|powered up|online|engaged|enabled|active|on|operating|running|operational|functional|working",
+    "out of service|out of order|shut down|powered down|powered off|offline|disengaged|disabled|inactive|off|stopped|inoperative|nonfunctional",
   ],
   ["present|there|seen", "absent|missing"],
   ["inside", "outside"],
@@ -126,14 +126,22 @@ export function state(v: string) {
     for (const [side, str] of g.entries())
       if (str.split("|").includes(clean(v))) return [i, side] as const;
 }
+// Keep the literal event phrase for citations. Canonicalize only for matching.
+export const eventPhrase =
+  /\b(?:before|during|throughout|after)\s+(?:the\s+)?(?:[a-z]+\s+){0,2}?(?:maintenance|repairs?|inspection|loading|unloading|shift|audit|collision|delivery|shutdown|reboot|test|calibration|handover|drill|check|trial|outage|startup|survey|review|exercise|cycle|transfer|run|scan|count|checkup|visit)\b(?:\s+(?:#?[a-z]*\d+[\w-]*|[a-z])\b)?/i;
+export function eventKey(value: string) {
+  return clean(value)
+    .replace(/^throughout /, "during ")
+    .replace(/^(during|before|after) the /, "$1 ")
+    .replace(/^departed$/, "left")
+    .replace(/^happened$/, "occurred");
+}
 export function keyFor(r: Raw & { entity: string }) {
   const p = r.predicate;
   const order = [r.entity, clean(r.qualifiers[0] || "")].sort();
   return [
     p === "Order" ? order[0] : r.entity,
-    clean(r.eventId)
-      .replace(/^departed$/, "left")
-      .replace(/^happened$/, "occurred"),
+    eventKey(r.eventId),
     p,
     p === "Status" ? (state(r.value)?.[0] ?? clean(r.value)) : "",
     p === "Order" ? order[1] : "",
@@ -230,10 +238,7 @@ export function anchor(
     normalizedValue =
       clean(v) === "fully open" ? "fully open" : "partially open";
   if (p === "Color" && normalizedValue === "grey") normalizedValue = "gray";
-  const event = clean(r.eventId)
-    .replace(/^departed$/, "left")
-    .replace(/^happened$/, "occurred");
-  const key = keyFor({ ...r, entity, eventId: event, date, time });
+  const key = keyFor({ ...r, entity, date, time });
   return {
     ...r,
     id: digest(
