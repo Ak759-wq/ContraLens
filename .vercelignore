@@ -1,0 +1,10 @@
+.data
+.test-output
+.next
+node_modules
+public/ContraLens.zip
+.env*
+*.tsbuildinfo
+tests
+benchmark.json
+*.md

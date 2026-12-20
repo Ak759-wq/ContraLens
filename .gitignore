@@ -1,0 +1,11 @@
+node_modules
+.next
+.data
+.env*
+!.env.example
+*.tsbuildinfo
+
+.test-output
+public/ContraLens.zip
+next-env.d.ts
+.vercel/
